@@ -1,0 +1,331 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- 2. 헤더 (네비게이션) --- */
+header {
+    background-color: #FFE600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+}
+
+header .logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+header nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+header nav ul li a {
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+.hero {
+    background-color: #FFE600;
+    display: flex;             
+    flex-direction: column;    
+    align-items: center;       
+    text-align: center;        
+    padding: 50px 20px 80px;   
+}
+
+/* 지구본 컨테이너 */
+#globe-wrapper {
+    width: 360px;
+    height: 360px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    background-color: transparent; /* 투명 배경 */
+}
+
+canvas:active {
+    cursor: grabbing;
+}
+
+/* 텍스트 스타일 */
+.sub-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.main-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.desc {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #444;
+}
+
+
+/* 이미지 내비게이션 섹션 */
+.image-nav {
+    display: flex;
+    width: 100%;
+    height: 400px; /* 원하는 높이로 조절 */
+    overflow: hidden;
+}
+
+.image-nav .card {
+    position: relative;
+    flex: 1; /* 3등분 */
+    height: 100%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* 이미지 박스 */
+.image-nav .img-box {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* 텍스트가 담긴 노란색 박스 (기본 상태: 우측 하단 배치) */
+.image-nav .label {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 180px; /* 초기 박스 너비 */
+    height: 80px;  /* 초기 박스 높이 */
+    background-color: #FFEB3B; /* 이미지의 밝은 노란색 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #222;
+    z-index: 10;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* --- 마우스 오버(Hover) 효과 --- */
+
+/* 1. 노란색 라벨 박스가 카드 전체를 덮도록 확장 */
+.image-nav .card:hover .label {
+    width: 100%;
+    height: 100%;
+    font-size: 26px; /* 호버 시 글자 크기 살짝 키움 */
+}
+
+/* 2. 배경 이미지 살짝 확대 */
+.image-nav .card:hover .img-box {
+    transform: scale(1.1);
+}
+
+
+/* 설명 섹션 */
+.info-section {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #fff;
+}
+
+.info-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.info-section p {
+    color: #555;
+    font-weight: 300;
+}
+
+/* --- 6. 장점 섹션 --- */
+.benefits-section {
+    background-color: #f9f9f9;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.benefits-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.benefit-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.benefit-card b {
+    font-weight: 700;
+}
+
+.benefit-card.left { margin-right: auto; margin-left: 10%; }
+.benefit-card.right { margin-left: auto; margin-right: 10%; }
+
+/* 문의하기 */
+.contact-footer {
+    background-image: url(img/note.png);
+    background-size: cover;
+    padding: 80px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-footer h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.contact-footer p {
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.contact-form {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    outline: none;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: none;
+}
+
+/* 문의하기 버튼 스타일 */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #FFE600;
+    color: #333;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #e6cf00;
+}
+
+.footer-logo {
+    margin-top: 50px;
+    color: #888;
+}
+
+/* 플로팅 버튼 */
+#topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #FFE600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 9999;
+    transition: transform 0.2s;
+}
+
+#topBtn:hover {
+    transform: translateY(-3px);
+}
+
+.arrow-up {
+    width: 0; 
+    height: 0; 
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 8px solid #333;
+    margin-bottom: 5px;
+}
+
+.top-text {
+    font-size: 12px;
+    font-weight: 800;
+    color: #333;
+}
+
+/* 반응형 (모바일)*/
+@media (max-width: 768px) {
+    #globe-wrapper {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .image-nav {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .card {
+        height: 200px;
+    }
+}
+

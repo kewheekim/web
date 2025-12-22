@@ -1,0 +1,185 @@
+@charset "UTF-8";
+
+/* --- 전체 레이아웃 및 배경 --- */
+.guide-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.guide-intro {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.guide-intro h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.guide-intro p {
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* --- 타임라인 디자인 고도화 --- */
+.timeline-wrapper {
+    position: relative;
+    padding-left: 50px; /* 라인 간격 조정 */
+}
+
+/* 수직선 (강조선) */
+.timeline-line {
+    position: absolute;
+    left: 17px; /* 아이콘과 정렬 */
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #FFE600 0%, #ddd 100%); /* 그라데이션 라인 */
+    z-index: 0;
+}
+
+/* 각 단계 (Phase) */
+.timeline-phase {
+    position: relative;
+    margin-bottom: 80px;
+    z-index: 1;
+}
+
+/* 단계 헤더 (뱃지 + 제목) */
+.phase-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    margin-left: -50px; /* 라인 왼쪽으로 돌출 효과 */
+}
+
+.badge {
+    padding: 8px 20px;
+    border-radius: 30px;
+    color: #222;
+    background-color: #FFE600; /* 노란색 뱃지 */
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(255, 230, 0, 0.4);
+    border: none;
+}
+
+.phase-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+}
+
+/* 아이템 영역 */
+.phase-items {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.item {
+    display: flex;
+    gap: 25px;
+    position: relative;
+    animation: fadeInUp 0.5s ease-out; /* 등장 애니메이션 */
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 아이콘 원형 스타일 */
+.icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border: 3px solid #FFE600; /* 노란색 테두리 */
+    color: #222;
+    font-weight: 800;
+    flex-shrink: 0;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* 카드 스타일 (입체감 강화) */
+.content-card {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* 부드러운 그림자 */
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateX(10px); /* 호버 시 오른쪽으로 살짝 이동 */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    border-color: #FFE600;
+}
+
+.content-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 10px;
+}
+
+.content-card p {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* 안내사항 박스 (하단) */
+.info-box {
+    margin-top: 100px;
+    background-color: #fcfcfc;
+    border: 2px dashed #FFE600; /* 노란색 점선 */
+    border-radius: 25px;
+    padding: 40px;
+    display: flex;
+    gap: 25px;
+}
+
+.info-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #FFE600;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.info-content h3 {
+    font-size: 1.3rem;
+    color: #000;
+    margin-bottom: 15px;
+}
+
+.info-content li {
+    color: #444;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+}
+
+.info-content li::before {
+    content: "•";
+    color: #FFE600;
+    font-weight: bold;
+    margin-right: 10px;
+}

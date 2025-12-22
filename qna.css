@@ -1,0 +1,81 @@
+@charset "UTF-8";
+
+.qna-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-header h1 { font-size: 2.2rem; margin-bottom: 10px; }
+.page-header p { color: #666; }
+
+.qna-list {
+    border-top: 2px solid #333;
+}
+
+.qna-item {
+    border-bottom: 1px solid #eee;
+}
+
+/* 질문 버튼 */
+.qna-question {
+    width: 100%;
+    padding: 25px 10px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.qna-question:hover {
+    background-color: #f9f9f9;
+}
+
+/* 화살표 아이콘 */
+.arrow {
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid #333;
+    border-right: 2px solid #333;
+    transform: rotate(135deg);
+    transition: transform 0.3s;
+}
+
+/* 답변 영역 */
+.qna-answer {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #fcfcfc;
+    transition: max-height 0.3s ease-out, padding 0.3s;
+}
+
+.qna-answer p {
+    padding: 0 20px 25px;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* 활성화 상태 (클릭 시) */
+.qna-item.active .qna-answer {
+    max-height: 300px; /* 답변 길이에 맞춰 조절 */
+}
+
+.qna-item.active .arrow {
+    transform: rotate(-45deg);
+    margin-top: 5px;
+}
+
+.qna-item.active .qna-question {
+    color: #2563eb; /* 질문 강조 색상 */
+}

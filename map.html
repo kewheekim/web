@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학교 찾기 - Freemover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"> <link rel="stylesheet" href="map.css">
+</head>
+<body class="map-page-body">
+
+    <header>
+        <div class="logo">
+        <a href="index.html">
+            <img src="img/logo.png" alt="Freemover">
+        </a>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="index.html">방문학생이란?</a></li>
+            <li><a href="map.html" class="active">학교 찾기</a></li>
+            <li><a href="guide.html">지원 가이드</a></li>
+            <li><a href="info.html">생활 정보</a></li>
+            <li><a href="qna.html">Q&A</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <div class="map-container">
+        <div class="sidebar">
+            <div class="filter-panel">
+                <h3>Filter</h3>
+                <div class="filter-group">
+                    <label>지역</label>
+                    <select id="regionFilter">
+                        <option value="전체">전체</option>
+                        <option value="Berlin">Berlin</option>
+                        <option value="Potsdam">Potsdam</option>
+                        <option value="Karlsruhe">Karlsruhe</option>
+                        <option value="Halle">Halle</option>
+                        <option value="Köln">Köln</option>
+                        <option value="Schwäbisch Gmünd">Schwäbisch Gmünd</option>
+                        <option value="Hannover">Hannover</option>
+                        <option value="Düsseldorf">Düsseldorf</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>전공</label>
+                    <select id="majorFilter">
+                        <option value="전체">전체</option>
+                        <option value="시각디자인">시각디자인</option>
+                        <option value="산업디자인">산업디자인</option>
+                        <option value="미디어아트">미디어아트</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="result-header">Result List</div>
+            <div id="universityList" class="result-list">
+                </div>
+        </div>
+
+        <div class="content-area">
+            
+            <div id="mapView" class="map-view">
+                <svg viewBox="0 0 400 500" class="germany-map">
+                <path d="M105,40 L120,20 L160,10 L210,20 L240,10 L280,30 L320,20 L350,60 L330,120 L370,180 L380,250 L350,320 L370,400 L330,480 L250,490 L180,470 L100,490 L40,450 L20,380 L50,300 L30,220 L60,150 L40,80 L80,50 Z" 
+              fill="#1A2332" stroke="#4A5568" stroke-width="1.5"/>
+                </svg>
+            <div id="pinsContainer"></div>
+            </div>
+
+            <div id="detailView" class="detail-view hidden">
+                <button id="closeDetail" class="close-btn">← 지도로 돌아가기</button>
+                <div class="detail-content" id="detailContent">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 데이터 (핀 좌표 정밀 조정) ---
+const universities = [
+    {
+        id: 1,
+        name: "UdK Berlin",
+        status: "available",
+        statusText: "방문학생 가능",
+        tags: ["순수미술", "시각디자인"], // 태그를 전공 필터와 일치시킴
+        city: "Berlin",
+        position: { top: "120px", left: "310px" },
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7J4f8M8CdeV88WpUq8GGfe1yht7U5veF7Bg&",
+        website: "https://www.udk-berlin.de",
+        applicationPeriod: "2024년 11월 1일 - 2025년 1월 15일",
+        departments: ["순수미술", "시각커뮤니케이션"],
+        requiredDocuments: ["포트폴리오", "동기서", "성적증명서", "언어능력증명서"],
+        address: "Einsteinufer 43, 10587 Berlin, Germany",
+        internationalOffice: { email: "international@udk-berlin.de", phone: "+49 30 3185-2150" },
+    },
+    {
+        id: 2,
+        name: "FH Potsdam",
+        status: "conditional",
+        statusText: "조건부 가능",
+        tags: ["시각디자인", "산업디자인"],
+        city: "Potsdam",
+        position: { top: "135px", left: "295px" },
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeVXww3pTPgEdQsAO9EUW-Tq49rvm3wjiiuQ&s",
+        website: "https://www.fh-potsdam.de",
+        applicationPeriod: "2024년 12월 1일 - 2025년 2월 1일",
+        departments: ["인터페이스디자인"],
+        requiredDocuments: ["포트폴리오", "동기서"],
+        address: "Kiepenheuerallee 5, 14469 Potsdam, Germany",
+        internationalOffice: { email: "international@fh-potsdam.de", phone: "+49 331 580-1344" },
+    },
+    {
+        id: 4,
+        name: "HfG Karlsruhe",
+        status: "available",
+        statusText: "방문학생 가능",
+        tags: ["미디어아트"],
+        city: "Karlsruhe",
+        position: { top: "390px", left: "95px" },
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeccYvNPjLetSEQL5TCzAJgE4yYCyau4Jkbg&s",
+        website: "https://www.hfg-karlsruhe.de",
+        applicationPeriod: "2024년 11월 15일 - 2025년 1월 31일",
+        departments: ["미디어아트"],
+        requiredDocuments: ["포트폴리오", "동기서"],
+        address: "Lorenzstraße 15, 76135 Karlsruhe, Germany",
+        internationalOffice: { email: "international@hfg-karlsruhe.de", phone: "+49 721 8203-2222" },
+    },
+    {
+        id: 5,
+        name: "Burg Giebichenstein",
+        status: "available",
+        statusText: "방문학생 가능",
+        tags: ["산업디자인"],
+        city: "Halle",
+        position: { top: "45%", left: "62%" },
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv32nKwoQB-_8q7Kg0ijHkgrPOTypCMKWIlw&s",
+        website: "https://www.burg-halle.de",
+        applicationPeriod: "2024년 11월 1일 - 2025년 1월 15일",
+        departments: ["산업디자인"],
+        requiredDocuments: ["포트폴리오", "성적증명서"],
+        address: "Neuwerk 7, 06108 Halle, Germany",
+        internationalOffice: { email: "international@burg-halle.de", phone: "+49 345 7751-5050" },
+    },
+
+    {
+        id: 6,
+        name: "TH Köln (KISD)",
+        status: "available",
+        statusText: "방문학생 가능",
+        tags: ["산업디자인", "미디어아트"],
+        city: "Köln",
+        position: { top: "270px", left: "65px" }, // 독일 서부 (쾰른)
+        image: "https://kisd.de/wp-content/uploads/2021/10/bild1-1024x768.jpg",
+        website: "https://kisd.de",
+        applicationPeriod: "2024년 10월 1일 - 11월 30일",
+        departments: ["Integrated Design"],
+        requiredDocuments: ["포트폴리오", "Motivation Letter", "언어능력증명서(영어/독어)"],
+        address: "Ubierring 40, 50678 Köln, Germany",
+        internationalOffice: { email: "kisd.international@th-koeln.de", phone: "+49 221 8275-3651" }
+    },
+    {
+        id: 7,
+        name: "HfG Schwäbisch Gmünd",
+        status: "available",
+        statusText: "방문학생 가능",
+        tags: ["시각디자인", "산업디자인"],
+        city: "Schwäbisch Gmünd",
+        position: { top: "405px", left: "175px" }, // 독일 남부 (슈투트가르트 근처)
+        image: "https://germandesigngraduates.com/wp-content/uploads/2025/05/innenhof_hfg_726158e8ea3fda07d713598208d65bb3.webp",
+        website: "https://www.hfg-gmuend.de",
+        applicationPeriod: "2024년 11월 1일 - 12월 15일",
+        departments: ["Interaction Design", "Communication Design", "Product Design"],
+        requiredDocuments: ["포트폴리오", "이력서", "재학증명서"],
+        address: "Rektor-Klaus-Straße 100, 73525 Schwäbisch Gmünd, Germany",
+        internationalOffice: { email: "international@hfg-gmuend.de", phone: "+49 7171 602-624" }
+    },
+    {
+        id: 8,
+        name: "HS Hannover",
+        status: "conditional",
+        statusText: "조건부 가능",
+        tags: ["시각디자인", "미디어아트"],
+        city: "Hannover",
+        position: { top: "185px", left: "170px" }, // 독일 북서부 (하노버)
+        image: "https://wirtschaftsstandort-hannover.de/wp-content/uploads/2024/03/Hochschule-Hannover-Titelbild-1140x1140.png",
+        website: "https://www.hs-hannover.de",
+        applicationPeriod: "2024년 10월 15일 - 2025년 1월 1일",
+        departments: ["Visual Communication", "Media Design"],
+        requiredDocuments: ["포트폴리오", "성적증명서", "독일어 B2 필수"],
+        address: "Expo Plaza 2, 30539 Hannover, Germany",
+        internationalOffice: { email: "hsh-international@hs-hannover.de", phone: "+49 511 9296-3793" }
+    },
+    {
+        id: 9,
+        name: "HS Düsseldorf (HSD)",
+        status: "available",
+        statusText: "방문학생 가능",
+        tags: ["시각디자인", "산업디자인"],
+        city: "Düsseldorf",
+        position: { top: "250px", left: "55px" }, // 독일 서부 (뒤셀도르프)
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtsIuk5-PzU81Indu2SVpESfgBbPMd9dm2Bw&s",
+        website: "https://design.hs-duesseldorf.de",
+        applicationPeriod: "2024년 11월 1일 - 2025년 1월 15일",
+        departments: ["Communication Design", "Applied Art and Design"],
+        requiredDocuments: ["포트폴리오", "Motivation Letter", "성적증명서"],
+        address: "Münsterstraße 156, 40476 Düsseldorf, Germany",
+        internationalOffice: { email: "international.office@hs-duesseldorf.de", phone: "+49 211 4351-8150" }
+    }
+];
+
+const universityList = document.getElementById('universityList');
+const pinsContainer = document.getElementById('pinsContainer');
+const regionFilter = document.getElementById('regionFilter');
+const majorFilter = document.getElementById('majorFilter');
+const closeDetailBtn = document.getElementById('closeDetail');
+
+// --- 렌더링 함수 (필터링 로직 포함) ---
+function render() {
+    const selectedRegion = regionFilter.value;
+    const selectedMajor = majorFilter.value;
+
+    universityList.innerHTML = '';
+    pinsContainer.innerHTML = '';
+
+    // 필터링 적용
+    const filteredUnis = universities.filter(uni => {
+        const regionMatch = (selectedRegion === '전체' || uni.city === selectedRegion);
+        const majorMatch = (selectedMajor === '전체' || uni.tags.includes(selectedMajor));
+        return regionMatch && majorMatch;
+    });
+
+    filteredUnis.forEach(uni => {
+        // 리스트 생성
+        const item = document.createElement('div');
+        item.className = 'uni-item';
+        item.innerHTML = `
+            <h3>${uni.name}</h3>
+            <span class="status-badge ${uni.status}">${uni.statusText}</span>
+            <div class="tags">${uni.tags.map(tag => `<span>#${tag}</span>`).join('')}</div>
+        `;
+        item.onclick = () => showDetail(uni);
+        universityList.appendChild(item);
+
+        // 지도 핀 생성
+        const pin = document.createElement('div');
+        pin.className = 'map-pin';
+        pin.id = `pin-${uni.id}`;
+        pin.style.top = uni.position.top;
+        pin.style.left = uni.position.left;
+        pin.innerHTML = `
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 0C7.58 0 4 3.58 4 8C4 14 12 24 12 24C12 24 20 14 20 8C20 3.58 16.42 0 12 0Z" fill="#FBBF24"/>
+            </svg>
+            <div class="pin-tooltip">${uni.name}</div>
+        `;
+        pin.onclick = () => showDetail(uni);
+        pinsContainer.appendChild(pin);
+    });
+}
+
+// 필터 변경 시 재렌더링
+regionFilter.addEventListener('change', render);
+majorFilter.addEventListener('change', render);
+
+        function showDetail(uni) {
+            // 지도 숨기고 상세 보여주기
+            mapView.classList.add('hidden');
+            detailView.classList.remove('hidden');
+
+            // 상세 내용 채우기
+            detailContent.innerHTML = `
+                <div class="detail-header">
+                    <img src="${uni.image}" alt="${uni.name}">
+                    <div class="detail-title">
+                        <h2>${uni.name}</h2>
+                        <span class="status-badge ${uni.status}">${uni.statusText}</span>
+                    </div>
+                </div>
+                <div class="detail-info">
+                    <p><strong>📍 위치:</strong> ${uni.address}</p>
+                    <p><strong>🌐 웹사이트:</strong> <a href="${uni.website}" target="_blank">${uni.website}</a></p>
+                    <p><strong>📅 지원 기간:</strong> ${uni.applicationPeriod}</p>
+                    <hr>
+                    <h3>학과 정보</h3>
+                    <div class="tags">${uni.departments.map(d => `<span>${d}</span>`).join('')}</div>
+                    <h3>제출 서류</h3>
+                    <ul>${uni.requiredDocuments.map(doc => `<li>${doc}</li>`).join('')}</ul>
+                    <h3>International Office</h3>
+                    <p>📧 ${uni.internationalOffice.email}</p>
+                    <p>📞 ${uni.internationalOffice.phone}</p>
+                </div>
+            `;
+        }
+
+        // 지도로 돌아가기 버튼 이벤트
+    closeDetailBtn.onclick = () => {
+    // 1. 상세 뷰 숨기고 지도 뷰 보이기
+    detailView.classList.add('hidden');
+    mapView.classList.remove('hidden');
+    
+    // 2. 필터 상태에 맞춰 핀과 리스트 재렌더링
+    render();
+    };
+
+
+    render();
+
+    </script>
+</body>
+</html>

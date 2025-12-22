@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생활 정보 - Freemover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="info.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="img/logo.png" alt="Logo"></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">방문학생이란?</a></li>
+                <li><a href="map.html">학교 찾기</a></li>
+                <li><a href="guide.html">지원 가이드</a></li>
+                <li><a href="info.html" class="active">생활 정보</a></li>
+                <li><a href="qna.html">Q&A</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="living-container">
+        <div class="page-header">
+            <h1>독일 생활 필수 앱</h1>
+            <p>독일 정착 시 꼭 필요한 애플리케이션들을 소개합니다</p>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" data-category="전체">전체</button>
+            <button class="filter-btn" data-category="교통">교통</button>
+            <button class="filter-btn" data-category="음식">음식</button>
+            <button class="filter-btn" data-category="쇼핑">쇼핑</button>
+            <button class="filter-btn" data-category="주거">주거</button>
+            <button class="filter-btn" data-category="금융">금융</button>
+            <button class="filter-btn" data-category="내비게이션">내비게이션</button>
+        </div>
+
+        <div class="apps-grid">
+            <div class="app-card thumbnail" data-category="교통" onclick="openModal('db')" style="background-image: url('https://images.unsplash.com/photo-1604357209793-fca5dca89f97?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bWFwfGVufDB8fDB8fHwwhttps://images.unsplash.com/photo-1527668752968-14dc70a27c95?w=500&q=80');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="10" rx="2"/><path d="M2 10h20"/><path d="M7 15l-4 5"/><path d="M17 15l4 5"/></svg></div>
+                    <h3>DB Navigator</h3>
+                </div>
+            </div>
+            <div class="app-card thumbnail" data-category="교통" onclick="openModal('flix')" style="background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=500&q=80');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg></div>
+                    <h3>FlixBus</h3>
+                </div>
+            </div>
+
+            <div class="app-card thumbnail" data-category="음식" onclick="openModal('goasia')" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/></svg></div>
+                    <h3>Go Asia</h3>
+                </div>
+            </div>
+            <div class="app-card thumbnail" data-category="음식" onclick="openModal('lieferando')" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/></svg></div>
+                    <h3>Lieferando</h3>
+                </div>
+            </div>
+
+            <div class="app-card thumbnail" data-category="쇼핑" onclick="openModal('rewe')" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=80');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
+                    <h3>REWE</h3>
+                </div>
+            </div>
+
+            <div class="app-card thumbnail" data-category="주거" onclick="openModal('immo')" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&q=80');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+                    <h3>ImmoScout24</h3>
+                </div>
+            </div>
+            <div class="app-card thumbnail" data-category="주거" onclick="openModal('wg')" style="background-image: url('https://images.unsplash.com/photo-1699760813893-fe5b1e5695a9?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cm9vbW1hdGV8ZW58MHx8MHx8fDA%3D');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+                    <h3>WG-Gesucht</h3>
+                </div>
+            </div>
+
+            <div class="app-card thumbnail" data-category="금융" onclick="openModal('n26')" style="background-image: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500&q=80');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                    <h3>N26</h3>
+                </div>
+            </div>
+            <div class="app-card thumbnail" data-category="금융" onclick="openModal('paypal')" style="background-image: url('https://images.unsplash.com/photo-1571867424488-4565932edb41?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bW9iaWxlJTIwcGF5fGVufDB8fDB8fHww');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                    <h3>PayPal</h3>
+                </div>
+            </div>
+
+            <div class="app-card thumbnail" data-category="내비게이션" onclick="openModal('gmaps')" style="background-image: url('https://images.unsplash.com/photo-1548345680-f5475ea5df84?w=1200&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z29vZ2xlJTIwbWFwfGVufDB8fDB8fHww');">
+                <div class="card-overlay">
+                    <div class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <h3>Google Maps</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+
+            const appDetails = {
+    db: { 
+        title: "DB Navigator", 
+        category: "교통", 
+        desc: "독일 국영 철도(DB)의 공식 앱입니다. 단순한 기차표 예매를 넘어 독일 내 모든 대중교통(U-Bahn, S-Bahn, 버스) 경로를 통합 조회할 수 있는 필수 앱입니다.", 
+        features: ["독일 전역 기차 및 시내 교통 실시간 경로 조회", "지연 및 플랫폼 변경 정보 푸시 알림", "49유로 티켓(Deutschland-Ticket) 구매 및 관리"],
+        link: "https://apps.apple.com/kr/app/db-navigator/id343555245" 
+    },
+    flix: { 
+        title: "FlixBus", 
+        category: "교통", 
+        desc: "유럽 전역을 연결하는 가장 경제적인 이동 수단입니다. 기차보다 시간이 더 걸릴 수 있지만, 가격이 매우 저렴하여 주말 근교 여행이나 타국 이동 시 유용합니다.", 
+        features: ["조기 예약 시 매우 저렴한 티켓 가격", "종이 티켓 없이 QR 코드로 간편 탑승", "FlixTrain(열차) 노선도 함께 조회 가능"],
+        link: "https://apps.apple.com/kr/app/flixbus-flixtrain/id778437357" 
+    },
+    goasia: { 
+        title: "Go Asia", 
+        category: "음식", 
+        desc: "독일 최대 규모의 아시아 식품 체인점 앱입니다. 한국 식재료(쌀, 김치, 라면 등)를 오프라인 매장보다 저렴하게 온라인으로 주문하여 집까지 배송받을 수 있습니다.", 
+        features: ["일정 금액 이상 구매 시 무료 배송 서비스", "매월 진행되는 품목별 10~20% 할인 행사", "매장 위치 확인 및 전단지 상품 미리 보기"],
+        link: "https://apps.apple.com/de/app/go-asia/id1552514115" 
+    },
+    lieferando: { 
+        title: "Lieferando", 
+        category: "음식", 
+        desc: "독일판 '배달의 민족'입니다. 피자, 스시, 커리 등 거주지 근처 레스토랑의 음식을 주문할 수 있으며, 배달원이 없는 식당의 경우 포장 주문도 가능합니다.", 
+        features: ["주문 시마다 쌓이는 스탬프와 포인트 혜택", "현금 결제 외 페이팔, 카드 등 다양한 결제 수단", "실시간 배달 위치 추적 기능(일부 식당)"],
+        link: "https://apps.apple.com/kr/app/lieferando-de/id419724490" 
+    },
+    rewe: { 
+        title: "REWE", 
+        category: "쇼핑", 
+        desc: "독일의 대형 마트 체인인 REWE의 공식 앱입니다. 전단지를 보며 세일 품목을 체크하거나, 앱 내에서 직접 장을 보고 배달받는 서비스를 이용할 수 있습니다.", 
+        features: ["앱 전용 쿠폰 및 페이백(Payback) 포인트 적립", "거주 지역 배달 가능 여부 및 시간 예약 확인", "디지털 영수증 확인 및 쇼핑 리스트 생성"],
+        link: "https://apps.apple.com/kr/app/rewe-supermarkt/id714121079" 
+    },
+    immo: { 
+        title: "ImmoScout24", 
+        category: "주거", 
+        desc: "독일에서 가장 공신력 있는 부동산 플랫폼입니다. 사기성 매물이 적고 정식 계약이 필요한 아파트를 구하기에 가장 적합한 앱입니다.", 
+        features: ["희망 조건 설정 시 실시간 매물 알림 설정", "Schufa(신용등급) 및 소득증명서 등 서류 업로드 관리", "집주인과 다이렉트 메시지 통신"],
+        link: "https://apps.apple.com/kr/app/immoscout24-immobilien/id344176018" 
+    },
+    wg: { 
+        title: "WG-Gesucht", 
+        category: "주거", 
+        desc: "학생들이 가장 많이 이용하는 쉐어하우스(WG) 구하기 앱입니다. 룸메이트와의 매칭이 중요하므로 본인의 프로필을 정성껏 작성하는 것이 합격 팁입니다.", 
+        features: ["1인실, 쯔비셴(단기 임대) 등 다양한 주거 형태", "룸메이트 성향 및 규칙 정보 상세 확인 가능", "지도 기반 위치 필터링 및 직접 연락"],
+        link: "https://apps.apple.com/kr/app/wg-gesucht-flats-rooms/id1084293678" 
+    },
+    n26: { 
+        title: "N26", 
+        category: "금융", 
+        desc: "독일의 혁신적인 인터넷 은행입니다. 안멜둥(거주지 신고) 전에도 여권만으로 계좌 개설이 가능하여 방문학생들이 정착 초기 가장 많이 사용합니다.", 
+        features: ["5분 만에 끝나는 영상 통화 기반 계좌 개설", "애플 페이 완벽 지원 및 수수료 없는 유로화 결제", "실시간 지출 내역 알림 및 용도별 통장 쪼개기"],
+        link: "https://apps.apple.com/kr/app/n26-love-your-bank/id956857223" 
+    },
+    paypal: { 
+        title: "PayPal", 
+        category: "금융", 
+        desc: "독일 온라인 쇼핑의 기본 결제 수단입니다. 은행 계좌를 연동해두면 카드 없이도 결제가 가능하며, 친구 사이 간편 송금 시 수수료가 없어 더치페이에 필수입니다.", 
+        features: ["독일 대부분의 온라인 쇼핑몰 간편 결제 지원", "메일 주소만으로 친구에게 즉시 송금", "사기 주문 발생 시 강력한 구매자 보호 제도"],
+        link: "https://apps.apple.com/kr/app/paypal/id283646709" 
+    },
+    gmaps: { 
+        title: "Google Maps", 
+        category: "내비게이션", 
+        desc: "전 세계 필수 앱이지만 독일에서도 강력합니다. 특히 도보 경로와 대중교통 경로를 정확히 안내하며, 식당의 평점과 영업시간을 확인하는 용도로 최고입니다.", 
+        features: ["정확한 도보 내비게이션 및 도착 예상 시간", "식당 및 상점의 요일별 실시간 혼잡도 정보", "오프라인 지도 다운로드로 데이터 절약 가능"],
+        link: "https://apps.apple.com/kr/app/google-maps/id585027354" 
+    }
+};
+
+        function openModal(appId) {
+            const data = appDetails[appId];
+            if (!data) return;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="modal-detail-content">
+                    <span class="category-badge">${data.category}</span>
+                    <h2>${data.title}</h2>
+                    <p class="desc">${data.desc}</p>
+                    <div class="features">
+                        <p><strong>주요 기능:</strong></p>
+                        <ul>${data.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                        <a href="${data.link}" target="_blank" class="download-btn">
+                App Store에서 보기
+                </a>
+                    </div>
+                </div>`;
+            document.getElementById('infoModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.getAttribute('data-category');
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.app-card').forEach(c => {
+                    c.style.display = (cat === '전체' || c.getAttribute('data-category') === cat) ? 'block' : 'none';
+                });
+            });
+        });
+
+        window.onclick = (e) => { if (e.target.id === 'infoModal') closeModal(); };
+    </script>
+</body>
+</html>

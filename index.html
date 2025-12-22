@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freemover - 독일 방문학생</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+        <a href="index.html">
+            <img src="img/logo.png">
+        </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">방문학생이란?</a></li>
+                <li><a href="map.html">학교 찾기</a></li>
+                <li><a href="guide.html">지원 가이드</a></li>
+                <li><a href="info.html">생활 정보</a></li>
+                <li><a href="qna.html">Q&A</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div id="globe-wrapper">
+            <canvas id="globeCanvas"></canvas>
+        </div>
+
+        <h2 class="sub-title">Freemover,</h2>
+        <h1 class="main-title">Find Your New Way to Study</h1>
+        <p class="desc">
+            막막했던 독일 방문학생 준비,<br>
+            학교 선정부터 현지 정착을 위한 생활 정보까지.
+        </p>
+    </section>
+
+    <section class="image-nav">
+    <a href="map.html" class="card">
+        <div class="img-box" style="background-image: url('img/findschool.png');"></div>
+        <div class="label">학교 찾기</div>
+    </a>
+
+    <a href="guide.html" class="card">
+        <div class="img-box" style="background-image: url('img/guide.png');"></div>
+        <div class="label">지원 가이드</div>
+    </a>
+
+    <a href="info.html" class="card">
+        <div class="img-box" style="background-image: url('img/info.png');"></div>
+        <div class="label">생활 정보</div>
+    </a>
+</section>
+
+
+    <section class="info-section">
+        <h2>방문학생이란?</h2>
+        <p>
+            본인이 원하는 대학교를 선택하고 해당 대학교 측에서 제공하는 학기 수를<br>
+            본인이 선택하여 허가받은 뒤 그 기간 동안 공부하는 제도입니다.<br>
+            교환학생, 유학을 가지 못하더라도 방문학생을 준비해서<br>
+            새로운 경험을 시작해보세요!
+        </p>
+    </section>
+
+    <section class="benefits-section">
+        <h2>방문학생의 장점</h2>
+        <div class="benefit-card left">
+            외국대학에서 현지 학생들과 함께 수학하고 교류함으로써<br>
+            외국인과의 교류는 물론 견문을 넓히고 자연스럽게 외국 문화를<br>
+            체험하며 국제파의 소양을 키울 수 있어요
+        </div>
+        <div class="benefit-card right">
+            새로운 상황에서 스스로 결정하고 행동하며<br>
+            독립적인 생활을 함으로서 인간적 성숙의 계기가 돼요
+        </div>
+        <div class="benefit-card left">
+            유학이나 취업과 같은 장래 진로 선택에<br>
+            실질적인 도움이 돼요
+        </div>
+    </section>
+
+   <footer class="contact-footer">
+    <h2>더 궁금하신 점이 있나요?</h2>
+    <p>이메일과 함께 궁금한 점을 입력해주시면<br>빠르게 답변해드리겠습니다.</p>
+    
+    <form class="contact-form" onsubmit="return handleContactSubmit(event)">
+        <input type="email" id="userEmail" placeholder="이메일을 입력해주세요." required>
+        <textarea id="userMessage" placeholder="내용을 입력해주세요." required></textarea>
+        <button type="submit" class="submit-btn">문의하기</button>
+    </form>
+        
+        <div class="footer-logo">Copyright © 2025 Designed by Kewhee Kim</div>
+    </footer>
+
+    <button id="topBtn" onclick="scrollToTop()">
+        <div class="arrow-up"></div>
+        <span class="top-text">TOP</span>
+    </button>
+
+    <script>
+        // 플로팅 버튼 스크롤 함수
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // 지구본 스크립트
+        const canvas = document.getElementById('globeCanvas');
+        const container = document.getElementById('globe-wrapper');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, centerX, centerY, radius;
+        let isDragging = false;
+        let rotation = 0;
+        let targetRotation = null;
+        let autoRotate = true;
+        let dragStart = { x: 0, rotation: 0 };
+        
+        const germanyLat = 51;
+        const germanyLon = 10;
+
+        const continents = [
+            { points: [[71, 25], [70, 30], [60, 30], [55, 35], [50, 40], [48, 15], [43, 10], [36, -10], [36, -5], [40, 0], [43, 5], [45, 10], [50, 10], [55, 15], [60, 20], [65, 25], [71, 25]] },
+            { points: [[35, 10], [30, 15], [20, 20], [10, 25], [0, 30], [-10, 35], [-20, 35], [-30, 30], [-35, 20], [-30, 15], [-20, 10], [-10, 5], [0, 0], [10, -5], [15, -10], [20, -15], [30, -10], [35, 0], [35, 10]] },
+            { points: [[75, 60], [70, 80], [60, 100], [50, 120], [40, 130], [30, 140], [20, 140], [10, 130], [10, 100], [15, 80], [25, 70], [35, 60], [45, 50], [55, 45], [65, 50], [70, 55], [75, 60]] },
+            { points: [[70, -100], [65, -90], [60, -80], [55, -75], [50, -70], [45, -75], [40, -80], [35, -90], [30, -100], [25, -105], [20, -100], [15, -95], [20, -110], [30, -120], [40, -125], [50, -130], [60, -140], [65, -135], [70, -120], [70, -100]] },
+            { points: [[10, -80], [5, -75], [0, -70], [-10, -65], [-20, -60], [-30, -65], [-40, -70], [-50, -75], [-55, -70], [-50, -60], [-40, -50], [-30, -45], [-20, -40], [-10, -45], [0, -50], [5, -60], [10, -70], [10, -80]] },
+            { points: [[-10, 140], [-15, 145], [-25, 150], [-35, 145], [-40, 140], [-35, 130], [-30, 120], [-25, 115], [-15, 120], [-10, 130], [-10, 140]] },
+        ];
+
+        function updateSize() {
+            width = container.clientWidth;
+            height = container.clientHeight;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            centerX = width / 2;
+            centerY = height / 2;
+            radius = Math.min(width, height) * 0.48; 
+        }
+
+        window.addEventListener('resize', updateSize);
+        updateSize();
+
+        function drawGlobe() {
+            if (autoRotate && !isDragging) {
+                rotation += 0.2;
+            } else if (!isDragging && targetRotation !== null) {
+                const diff = targetRotation - rotation;
+                if (Math.abs(diff) > 0.5) {
+                    rotation += diff * 0.1;
+                } else {
+                    rotation = targetRotation;
+                    targetRotation = null;
+                }
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.1)"; 
+            ctx.fill();
+            ctx.strokeStyle = "#333333"; 
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.strokeStyle = "rgba(51, 51, 51, 0.3)";
+            ctx.lineWidth = 1;
+            for (let lat = -60; lat <= 60; lat += 30) {
+                ctx.beginPath();
+                const latRad = (lat * Math.PI) / 180;
+                const latRadius = radius * Math.cos(latRad);
+                const y = centerY - radius * Math.sin(latRad);
+                ctx.ellipse(centerX, y, latRadius, latRadius * 0.3, 0, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            for (let lon = 0; lon < 360; lon += 30) {
+                ctx.beginPath();
+                let first = true;
+                for (let lat = -90; lat <= 90; lat += 5) {
+                    const adjustedLon = lon + rotation;
+                    const latRad = (lat * Math.PI) / 180;
+                    const lonRad = (adjustedLon * Math.PI) / 180;
+                    const x = centerX + radius * Math.cos(latRad) * Math.sin(lonRad);
+                    const y = centerY - radius * Math.sin(latRad);
+                    const z = radius * Math.cos(latRad) * Math.cos(lonRad);
+
+                    if (z > 0) {
+                        if (first) {
+                            ctx.moveTo(x, y);
+                            first = false;
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    } else {
+                        first = true;
+                    }
+                }
+                ctx.stroke();
+            }
+
+            continents.forEach(continent => {
+                ctx.beginPath();
+                let firstPoint = true;
+                continent.points.forEach(([lat, lon]) => {
+                    const adjustedLon = lon + rotation;
+                    const latRad = (lat * Math.PI) / 180;
+                    const lonRad = (adjustedLon * Math.PI) / 180;
+                    const x = centerX + radius * Math.cos(latRad) * Math.sin(lonRad);
+                    const y = centerY - radius * Math.sin(latRad);
+                    const z = radius * Math.cos(latRad) * Math.cos(lonRad);
+
+                    if (z > 0) {
+                        if (firstPoint) {
+                            ctx.moveTo(x, y);
+                            firstPoint = false;
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    }
+                });
+                ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; 
+                ctx.fill();
+                ctx.strokeStyle = "#333333";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            });
+
+            const adjustedGermanyLon = germanyLon + rotation;
+            const gerLatRad = (germanyLat * Math.PI) / 180;
+            const gerLonRad = (adjustedGermanyLon * Math.PI) / 180;
+            const gx = centerX + radius * Math.cos(gerLatRad) * Math.sin(gerLonRad);
+            const gy = centerY - radius * Math.sin(gerLatRad);
+            const gz = radius * Math.cos(gerLatRad) * Math.cos(gerLonRad);
+
+            if (gz > 0) {
+                ctx.beginPath();
+                ctx.arc(gx, gy, 8, 0, Math.PI * 2);
+                ctx.fillStyle = "#222"; 
+                ctx.fill();
+                
+                ctx.fillStyle = "#222";
+                ctx.font = "700 16px 'Noto Sans KR', sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("Germany", gx, gy - 15);
+            }
+            requestAnimationFrame(drawGlobe);
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            autoRotate = false;
+            dragStart.x = e.clientX;
+            dragStart.rotation = rotation;
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - dragStart.x;
+            rotation = dragStart.rotation + deltaX * 0.5;
+        });
+
+        const stopDragging = () => {
+            isDragging = false;
+        };
+
+        canvas.addEventListener('mouseup', stopDragging);
+        canvas.addEventListener('mouseleave', stopDragging);
+
+        drawGlobe();
+
+        function handleContactSubmit(event) {
+    // 폼 제출 시 페이지가 새로고침되는 것 방지
+    event.preventDefault();
+
+    // 입력값 확인
+    const email = document.getElementById('userEmail').value;
+    const message = document.getElementById('userMessage').value;
+
+    if (email && message) {
+        // 성공 팝업 띄우기
+        alert("정상적으로 문의가 접수되었습니다! 답변은 이메일로 보내드립니다.");
+        
+        // 입력창 초기화
+        event.target.reset();
+    }
+
+    return false;
+}
+    </script>
+</body>
+</html>

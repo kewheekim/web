@@ -1,0 +1,277 @@
+@charset "UTF-8";
+
+/* --- 학교 찾기 (Map Page) 전용 스타일 --- */
+
+/* map-page-body 설정 */
+.map-page-body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* 화면 꽉 채우기 */
+    overflow: hidden; /* 전체 스크롤 방지 */
+}
+
+.map-container {
+    flex: 1; /* 헤더 제외한 나머지 영역 꽉 채움 */
+    display: flex;
+    overflow: hidden;
+} 
+
+/* 2. 왼쪽 사이드바 (필터 + 리스트) */
+.sidebar {
+    width: 380px;
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+/* 필터 패널 */
+.filter-panel {
+    padding: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.filter-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+}
+
+.filter-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* 결과 리스트 */
+.result-header {
+    padding: 20px 25px 10px;
+    font-size: 0.9rem;
+    color: #888;
+    font-weight: 700;
+}
+
+.result-list {
+    padding: 0 15px 30px;
+}
+
+.uni-item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.uni-item:hover {
+    border-color: #FFE600;
+    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.uni-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+/* 상태 뱃지 스타일 */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.status-badge.available { background-color: #dcfce7; color: #166534; }
+.status-badge.conditional { background-color: #fef9c3; color: #854d0e; }
+.status-badge.deadline { background-color: #fee2e2; color: #991b1b; }
+
+.uni-item .tags span {
+    color: #666;
+    font-size: 0.85rem;
+    margin-right: 8px;
+}
+
+/* 3. 오른쪽 콘텐츠 영역 (지도 & 상세) */
+.content-area {
+    flex: 1;
+    position: relative;
+    background-color: #0F172A; /* 지도 배경 (어두운 색) */
+    overflow: hidden;
+}
+
+/* 지도 뷰 */
+.map-view {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-view.hidden, .detail-view.hidden {
+    display: none;
+}
+
+/* 독일 지도 SVG 스타일 */
+.germany-map {
+    width: 80%;
+    height: 90%;
+    filter: drop-shadow(0 0 20px rgba(0,0,0,0.5));
+}
+
+/* 핀들이 배치되는 레이어 (SVG 지도와 크기를 똑같이 맞춰야 합니다) */
+#pinsContainer {
+    position: absolute;
+    width: 400px;  /* SVG viewBox 가로 크기 */
+    height: 500px; /* SVG viewBox 세로 크기 */
+    pointer-events: none; /* 지도 클릭을 방해하지 않음 */
+    
+    /* 화면 중앙 정렬을 보장 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.map-pin {
+    position: absolute;
+    pointer-events: auto; /* 핀은 클릭 가능해야 함 */
+    /* 핀 아이콘의 중앙 하단이 실제 좌표에 찍히도록 조정 */
+    transform: translate(-50%, -100%); 
+}
+
+/* ★ 중요: 상세보기가 켜졌을 때 지도를 확실히 숨깁니다 ★ */
+.hidden {
+    display: none !important;
+}
+
+.map-pin svg path {
+    fill: #FBBF24; /* 기본 노란색 */
+    transition: fill 0.2s;
+}
+
+.map-pin:hover {
+    transform: translate(-50%, -100%) scale(1.2);
+    z-index: 100;
+}
+
+.map-pin.active svg path {
+    fill: #FFE600; /* 활성화 시 더 밝은 노란색 */
+    filter: drop-shadow(0 0 8px #FFE600);
+}
+
+/* 핀 툴팁 (이름) */
+.pin-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    margin-bottom: 5px;
+}
+
+.map-pin:hover .pin-tooltip {
+    opacity: 1;
+}
+
+
+/* 4. 상세 정보 뷰 */
+.detail-view {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    padding: 40px;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.close-btn:hover { color: #000; }
+
+.detail-header {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: flex-end;
+}
+
+.detail-header img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.detail-title h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.detail-info {
+    max-width: 800px;
+    line-height: 1.8;
+}
+
+.detail-info h3 {
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    border-left: 4px solid #FFE600;
+    padding-left: 10px;
+}
+
+.detail-info ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.detail-info .tags span {
+    display: inline-block;
+    background: #f1f1f1;
+    padding: 5px 10px;
+    border-radius: 15px;
+    margin-right: 5px;
+    font-size: 0.9rem;
+}

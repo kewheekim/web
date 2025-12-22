@@ -1,0 +1,237 @@
+@charset "UTF-8";
+
+/* 1. 컨테이너 및 헤더 */
+.living-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.page-header { text-align: center; margin-bottom: 40px; }
+.page-header h1 { font-size: 2.2rem; margin-bottom: 10px; font-weight: 700; }
+.page-header p { color: #666; }
+
+/* 2. 필터 버튼 섹션 */
+.filter-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.filter-btn.active {
+    background-color: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* 3. 앱 그리드 (정사각형 3열) */
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* 4. 정사각형 카드 디자인 */
+.app-card.thumbnail {
+    position: relative;
+    aspect-ratio: 1 / 1; /* 정사각형 유지 */
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.app-card.thumbnail:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* 5. 카드 위 검은 그라데이션 오버레이 */
+.card-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    /* 아래쪽으로 갈수록 어두워지는 선명한 가독성용 그라데이션 */
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.icon-box {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-overlay h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* 6. 모달(팝업) 시스템 */
+.modal-overlay {
+    display: none; /* 기본 숨김상태 (JS에서 flex로 변경) */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 45px 35px;
+    border-radius: 28px;
+    width: 95%;
+    max-width: 480px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: modalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.close-modal {
+    position: absolute;
+    top: 25px; right: 25px;
+    font-size: 2.2rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #ccc;
+    line-height: 1;
+    transition: 0.2s;
+}
+
+.close-modal:hover { color: #333; }
+
+/* 7. 모달 상세 정보 디자인 */
+.modal-detail-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.modal-detail-content .category-badge {
+    background-color: #FFE600; /* 브랜드 노란색 */
+    color: #000;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.modal-detail-content h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+.modal-detail-content .desc {
+    font-size: 1.05rem;
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.features-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.modal-detail-content ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.modal-detail-content li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    color: #374151;
+    font-weight: 500;
+}
+
+.modal-detail-content li::before {
+    content: '✓';
+    color: #2563eb;
+    font-weight: 900;
+}
+
+/* 8. 앱스토어 다운로드 버튼 */
+.download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 30px;
+    padding: 16px;
+    background-color: #000;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+    background-color: #333;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* 반응형 설정 */
+@media (max-width: 950px) {
+    .apps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .apps-grid { grid-template-columns: 1fr; }
+    .living-container { padding: 40px 15px; }
+}
