@@ -286,6 +286,41 @@ header nav ul li a {
     color: #111;
 }
 
+/* 홈 화면만: 검은 상단바 + 노란 메뉴 */
+body.home header {
+    background-color: #000;
+    border-bottom: 1px solid rgba(255, 230, 0, 0.15);
+}
+
+body.home header nav ul li a {
+    color: #FFE600;
+    transition: opacity 0.2s;
+}
+
+body.home header nav ul li a:hover {
+    opacity: 0.7;
+}
+
+/* 검은색 로고 이미지를 노란색(#FFE600 근사)으로 바꾸는 필터 */
+body.home header .logo img {
+    filter: brightness(0) invert(0.84) sepia(1) saturate(1500%) hue-rotate(-12deg) brightness(1);
+}
+
+body.home .menu-toggle span {
+    background-color: #FFE600;
+}
+
+@media (max-width: 900px) {
+    body.home header nav {
+        background-color: #000;
+        border-top-color: rgba(255, 230, 0, 0.15);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
+    }
+    body.home header nav ul li a {
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
 /* 섹션 제목 공통: 노란 점으로 포인트 */
 .section-title {
     font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
