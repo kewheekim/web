@@ -134,24 +134,27 @@ header.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-9px) rot
     header nav ul li:last-child a { border-bottom: none; }
 }
 
+/* ===== 메인 히어로: 왼쪽에 크게 잘린 지구본 + 오른쪽 텍스트 ===== */
 .hero {
+    --hero-h: max(560px, calc(100vh - 88px));
+    --globe: calc(var(--hero-h) * 1.4);
+    position: relative;
+    height: var(--hero-h);
     background-color: #000;
     color: #fff;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
-    padding: 50px 20px 80px;
     overflow: hidden;
 }
 
-/* 지구본 컨테이너 */
+/* 지구본: 중심이 화면 왼쪽 아래(19%, 73%)에 오도록 배치, 화면 밖은 잘림 */
 #globe-wrapper {
-    width: 460px;
-    height: 460px;
-    max-width: 100%;
-    margin-bottom: 20px;
-    position: relative;
+    position: absolute;
+    width: var(--globe);
+    height: var(--globe);
+    left: calc(19% - var(--globe) / 2);
+    top: calc(73% - var(--globe) / 2);
+    z-index: 1;
 }
 
 canvas {
@@ -167,17 +170,31 @@ canvas:active {
     cursor: grabbing;
 }
 
-/* 텍스트 스타일 */
+/* 텍스트: 오른쪽, 왼쪽 정렬 */
+.hero-text {
+    position: relative;
+    z-index: 2;
+    margin-left: 54%;
+    padding-right: 5vw;
+    text-align: left;
+    pointer-events: none; /* 텍스트 위에서도 지구본을 끌 수 있게 */
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+}
+
 .sub-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 5px;
+    font-size: clamp(2.8rem, 5.2vw, 5.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.35em;
 }
 
 .main-title {
-    font-size: 2.2rem;
-    font-weight: 800;
-    margin-bottom: 20px;
+    font-size: clamp(1.45rem, 2.5vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-bottom: 1.2em;
 }
 
 .hero .sub-title,
@@ -186,11 +203,18 @@ canvas:active {
 }
 
 .desc {
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 1.4vw, 1.45rem);
     font-weight: 400;
+    line-height: 1.75;
     color: #fff;
+    word-break: keep-all;
 }
 
+/* 중간 화면: 텍스트 칸 조금 넓게 */
+@media (max-width: 1100px) and (min-width: 769px) {
+    .hero { --globe: calc(var(--hero-h) * 1.15); }
+    .hero-text { margin-left: 52%; padding-right: 4vw; }
+}
 
 /* 이미지 내비게이션 섹션 */
 .image-nav {
@@ -545,19 +569,30 @@ body.home .contact-form textarea:focus {
 
 /* 반응형 (모바일)*/
 @media (max-width: 768px) {
-    #globe-wrapper {
-        width: 320px;
-        height: 320px;
+    /* 모바일: 지구본은 위쪽에 크게 잘려 보이고, 텍스트는 아래 */
+    .hero {
+        --globe: 130vw;
+        height: auto;
+        display: block;
+        padding: 108vw 24px 64px;
     }
-
-    .hero { padding: 30px 20px 60px; }
+    #globe-wrapper {
+        left: calc(38% - var(--globe) / 2);
+        top: calc(50vw - var(--globe) / 2);
+    }
+    .hero-text {
+        margin-left: 0;
+        padding-right: 0;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+    .sub-title { font-size: 2.8rem; }
     .info-section { padding: 80px 20px 90px; }
     .info-section p br { display: none; }
     .benefits-section { padding: 70px 16px 90px; border-radius: 32px 32px 0 0; }
     .benefit-card { max-width: 88%; padding: 18px 22px; font-size: 0.95rem; }
     .benefit-card br { display: none; }
     .section-title { font-size: 1.6rem; }
-    .main-title { font-size: 1.7rem; }
+    .main-title { font-size: 1.45rem; margin-bottom: 0.9em; }
     .desc { font-size: 1rem; }
     
     .image-nav {

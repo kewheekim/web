@@ -35,12 +35,14 @@
             <canvas id="globeCanvas"></canvas>
         </div>
 
-        <h2 class="sub-title">Freemover,</h2>
-        <h1 class="main-title">Find Your New Way to Study</h1>
-        <p class="desc">
-            막막했던 독일 방문학생 준비,<br>
-            학교 선정부터 현지 정착을 위한 생활 정보까지.
-        </p>
+        <div class="hero-text">
+            <h2 class="sub-title">Freemover,</h2>
+            <h1 class="main-title">Find Your New Way to Study</h1>
+            <p class="desc">
+                막막했던 독일 방문학생 준비,<br>
+                학교 선정부터 현지 정착을 위한 생활 정보까지.
+            </p>
+        </div>
     </section>
 
     <section class="image-nav">
@@ -135,7 +137,7 @@
             // 항로의 중간 지점을 화면 중앙에 오도록 지구본 방향을 잡음
             const routeInterp = d3.geoInterpolate(SEOUL, GERMANY);
             const mid = routeInterp(0.5);
-            const baseRotate = [-mid[0], -mid[1] + 14, 0];
+            const baseRotate = [-mid[0] + 26, -mid[1] + 30, 0]; // 항로가 지구본의 오른쪽 위(화면에 보이는 부분)에 오도록
 
             const projection = d3.geoOrthographic().clipAngle(90).precision(0.4);
             const path = d3.geoPath(projection, ctx);
@@ -274,11 +276,11 @@
                 ctx.fillStyle = YELLOW;
                 ctx.fill();
                 // 이름
-                ctx.font = "700 13px 'Pretendard', 'Noto Sans KR', sans-serif";
+                ctx.font = `700 ${Math.round(Math.min(20, Math.max(13, R * 0.035)))}px 'Pretendard', 'Noto Sans KR', sans-serif`;
                 ctx.fillStyle = '#fff';
                 ctx.textBaseline = 'middle';
-                ctx.textAlign = align;
-                ctx.fillText(label, p.x + (align === 'left' ? 10 : -10), p.y + 1);
+                ctx.textAlign = 'center';
+                ctx.fillText(label, p.x, align === 'below' ? p.y + 20 : p.y - 16);
             }
 
             // ----- 그리기 -----
@@ -287,7 +289,7 @@
 
             function frame(now) {
                 // 지구본 방향: 천천히 좌우로 흔들림 + 드래그한 만큼 회전, 손을 떼면 서서히 복귀
-                const sway = reduceMotion ? 0 : Math.sin(now / 4200) * 16;
+                const sway = reduceMotion ? 0 : Math.sin(now / 4200) * 10;
                 if (!dragging && now - lastInteraction > 2500) {
                     dragOffset[0] *= 0.97;
                     dragOffset[1] *= 0.97;
@@ -353,8 +355,8 @@
                     ctx.restore();
                 }
 
-                drawCity(SEOUL, 'Seoul', 'left', now, 0);
-                drawCity(GERMANY, 'Germany', 'right', now, 0.5);
+                drawCity(SEOUL, 'Seoul', 'below', now, 0);
+                drawCity(GERMANY, 'Germany', 'above', now, 0.5);
 
                 // 비행기
                 if (c <= FLIGHT || reduceMotion) {
@@ -363,7 +365,7 @@
                     const b = routePoint(Math.max(0, t - 0.01));
                     if (p.visible) {
                         const angle = Math.atan2(q.y - b.y, q.x - b.x);
-                        drawPlane(p.x, p.y, angle, Math.max(18, R * 0.12));
+                        drawPlane(p.x, p.y, angle, Math.min(44, Math.max(20, R * 0.09)));
                     }
                 }
 

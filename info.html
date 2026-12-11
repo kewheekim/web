@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="info.css">
 </head>
-<body>
+<body class="living-page">
 
     <header>
         <div class="logo">
@@ -30,11 +30,15 @@
 
     <div class="living-container">
         <div class="page-header">
-            <h1>독일 생활 필수 앱</h1>
-            <p>독일 정착 시 꼭 필요한 애플리케이션들을 소개합니다</p>
+            <div>
+                <h1>독일 생활 필수 앱</h1>
+                <p>독일 정착 시 꼭 필요한 애플리케이션들을 소개합니다</p>
+            </div>
+            <p class="app-count" aria-live="polite"><strong id="appCount">10</strong>개의 앱</p>
         </div>
 
-        <div class="filter-container">
+        <div class="filter-bar">
+        <div class="filter-container" role="tablist" aria-label="앱 분류">
             <button class="filter-btn active" data-category="전체">전체</button>
             <button class="filter-btn" data-category="교통">교통</button>
             <button class="filter-btn" data-category="음식">음식</button>
@@ -42,6 +46,7 @@
             <button class="filter-btn" data-category="주거">주거</button>
             <button class="filter-btn" data-category="금융">금융</button>
             <button class="filter-btn" data-category="내비게이션">내비게이션</button>
+        </div>
         </div>
 
         <div class="apps-grid">
@@ -113,9 +118,11 @@
         </div>
     </div>
 
-    <div id="infoModal" class="modal-overlay">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal()">×</button>
+    <div id="infoModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="close-modal" type="button" onclick="closeModal()" aria-label="닫기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
             <div id="modalBody"></div>
         </div>
     </div>
@@ -195,43 +202,116 @@
     }
 };
 
-        function openModal(appId) {
-            const data = appDetails[appId];
-            if (!data) return;
-            document.getElementById('modalBody').innerHTML = `
-                <div class="modal-detail-content">
-                    <span class="category-badge">${data.category}</span>
-                    <h2>${data.title}</h2>
-                    <p class="desc">${data.desc}</p>
-                    <div class="features">
-                        <p><strong>주요 기능:</strong></p>
-                        <ul>${data.features.map(f => `<li>${f}</li>`).join('')}</ul>
-                        <a href="${data.link}" target="_blank" class="download-btn">
-                App Store에서 보기
-                </a>
-                    </div>
-                </div>`;
-            document.getElementById('infoModal').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
+        const modal = document.getElementById('infoModal');
+        const cards = [...document.querySelectorAll('.app-card')];
+        let lastFocus = null;
 
-        function closeModal() {
-            document.getElementById('infoModal').style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const cat = btn.getAttribute('data-category');
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                document.querySelectorAll('.app-card').forEach(c => {
-                    c.style.display = (cat === '전체' || c.getAttribute('data-category') === cat) ? 'block' : 'none';
-                });
+        // 카드마다 분류 라벨, 한 줄 소개, '자세히 보기'를 붙이고 키보드로도 열 수 있게
+        cards.forEach(card => {
+            const id = (card.getAttribute('onclick').match(/'(\w+)'/) || [])[1];
+            const data = appDetails[id];
+            card.dataset.id = id;
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            const overlay = card.querySelector('.card-overlay');
+            const h3 = overlay.querySelector('h3');
+            const chip = document.createElement('span');
+            chip.className = 'card-chip';
+            chip.textContent = card.dataset.category;
+            overlay.insertBefore(chip, h3);
+            if (data) {
+                const p = document.createElement('p');
+                p.className = 'card-desc';
+                p.textContent = data.desc.split('. ')[0].replace(/\.$/, '') + '.';
+                overlay.appendChild(p);
+            }
+            const more = document.createElement('span');
+            more.className = 'card-more';
+            more.textContent = '자세히 보기 →';
+            overlay.appendChild(more);
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(id); }
             });
         });
 
-        window.onclick = (e) => { if (e.target.id === 'infoModal') closeModal(); };
+        function openModal(appId) {
+            const data = appDetails[appId];
+            if (!data) return;
+            const card = cards.find(c => c.dataset.id === appId);
+            const bg = card ? card.style.backgroundImage : '';
+            lastFocus = document.activeElement;
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="md-hero" style="background-image: ${bg};">
+                    <div class="md-hero-text">
+                        <span class="card-chip">${data.category}</span>
+                        <h2 id="modalTitle">${data.title}</h2>
+                    </div>
+                </div>
+                <div class="md-body">
+                    <p class="md-desc">${data.desc}</p>
+                    <h3 class="md-h">주요 기능</h3>
+                    <ol class="md-features">
+                        ${data.features.map((f, i) => `<li><span class="md-num">${i + 1}</span><span>${f}</span></li>`).join('')}
+                    </ol>
+                </div>
+                <div class="md-footer">
+                    <button type="button" class="md-close-btn" onclick="closeModal()">닫기</button>
+                    <a href="${data.link}" target="_blank" rel="noopener" class="download-btn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+                        App Store에서 보기
+                    </a>
+                </div>`;
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            modal.querySelector('.close-modal').focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (lastFocus) lastFocus.focus();
+        }
+
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+
+        // 필터 탭: 분류별 개수 표시 + 필터링
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            const cat = btn.dataset.category;
+            const n = cat === '전체' ? cards.length : cards.filter(c => c.dataset.category === cat).length;
+            const badge = document.createElement('span');
+            badge.className = 'count';
+            badge.textContent = n;
+            btn.appendChild(badge);
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', btn.classList.contains('active'));
+
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                btn.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+                let shown = 0;
+                cards.forEach(c => {
+                    const show = cat === '전체' || c.dataset.category === cat;
+                    c.classList.toggle('hidden-card', !show);
+                    if (show) {
+                        shown++;
+                        c.style.animation = 'none';
+                        void c.offsetWidth; // 애니메이션 다시 재생
+                        c.style.animation = '';
+                    }
+                });
+                document.getElementById('appCount').textContent = shown;
+            });
+        });
+        document.getElementById('appCount').textContent = cards.length;
     </script>
     <script src="menu.js"></script>
 </body>
