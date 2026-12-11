@@ -2,10 +2,12 @@
 
 /* ===== 생활 정보 페이지 ===== */
 .living-page {
-    --ink: #191F28;
-    --ink-2: #4E5968;
+    --ink: #F2F4F6;
+    --ink-2: #B0B8C1;
     --ink-3: #8B95A1;
-    --line: #EEF0F3;
+    --line: rgba(255, 255, 255, 0.08);
+    --surface: #141414;
+    --surface-2: #1E1E1E;
     font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
     color: var(--ink);
 }
@@ -37,6 +39,7 @@
 .page-header p {
     color: var(--ink-2);
     font-size: 1.05rem;
+    word-break: keep-all;
 }
 
 .app-count {
@@ -53,7 +56,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(0, 0, 0, 0.88);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     margin: 0 -24px 36px;
@@ -79,8 +82,8 @@
     min-height: 48px;
     padding: 0 22px;
     border-radius: 999px;
-    border: 1.5px solid #E5E8EB;
-    background: #fff;
+    border: 1.5px solid #2C2C2C;
+    background: var(--surface);
     color: var(--ink-2);
     font-family: inherit;
     font-size: 1.05rem;
@@ -89,7 +92,7 @@
     transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
 }
 
-.filter-btn:hover { border-color: #C9CED4; color: var(--ink); }
+.filter-btn:hover { border-color: #555; color: var(--ink); }
 .filter-btn:active { transform: scale(0.96); }
 
 .filter-btn .count {
@@ -97,7 +100,7 @@
     height: 24px;
     padding: 0 7px;
     border-radius: 999px;
-    background: #F2F4F6;
+    background: var(--surface-2);
     font-size: 0.82rem;
     font-weight: 700;
     color: var(--ink-3);
@@ -106,14 +109,14 @@
 }
 
 .filter-btn.active {
-    background-color: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
+    background-color: #FFE600;
+    border-color: #FFE600;
+    color: #111;
 }
 
 .filter-btn.active .count {
-    background: #FFE600;
-    color: var(--ink);
+    background: #111;
+    color: #FFE600;
 }
 
 .filter-btn:focus-visible,
@@ -135,8 +138,9 @@
     aspect-ratio: 4 / 5;
     background-size: cover;
     background-position: center;
-    background-color: #E5E8EB;
+    background-color: var(--surface-2);
     border-radius: 24px;
+    border: 1px solid var(--line);
     overflow: hidden;
     cursor: pointer;
     transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s;
@@ -188,7 +192,7 @@
     padding: 4px 10px;
     border-radius: 999px;
     background: #FFE600;
-    color: var(--ink);
+    color: #111;
     font-size: 0.78rem;
     font-weight: 700;
     margin-bottom: 10px;
@@ -224,7 +228,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     z-index: 9999;
@@ -242,7 +246,8 @@
     max-height: calc(100vh - 48px);
     display: flex;
     flex-direction: column;
-    background: #fff;
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 28px;
     overflow: hidden;
     box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
@@ -285,7 +290,7 @@
     height: 200px;
     background-size: cover;
     background-position: center;
-    background-color: #E5E8EB;
+    background-color: var(--surface-2);
 }
 
 .md-hero::after {
@@ -349,7 +354,7 @@
     gap: 12px;
     padding: 14px 16px;
     border-radius: 14px;
-    background: #F7F8FA;
+    background: var(--surface-2);
     font-size: 0.97rem;
     font-weight: 500;
     line-height: 1.5;
@@ -363,7 +368,7 @@
     height: 24px;
     border-radius: 50%;
     background: #FFE600;
-    color: var(--ink);
+    color: #111;
     font-size: 0.8rem;
     font-weight: 800;
     display: grid;
@@ -377,7 +382,7 @@
     display: flex;
     gap: 10px;
     padding: 14px 28px 24px;
-    background: #fff;
+    background: var(--surface);
     border-top: 1px solid var(--line);
 }
 
@@ -399,20 +404,20 @@
 .md-footer .md-close-btn {
     flex: 0 0 34%;
     border: none;
-    background: #F2F4F6;
+    background: var(--surface-2);
     color: var(--ink-2);
 }
 
-.md-footer .md-close-btn:hover { background: #E5E8EB; }
+.md-footer .md-close-btn:hover { background: #2A2A2A; }
 
 .md-footer .download-btn {
     flex: 1;
-    background: var(--ink);
-    color: #fff;
+    background: #FFE600;
+    color: #111;
     text-decoration: none;
 }
 
-.md-footer .download-btn:hover { background: #333D4B; }
+.md-footer .download-btn:hover { background: #E6CF00; }
 .md-footer a:active, .md-footer button:active { transform: scale(0.98); }
 
 .md-footer .download-btn svg { width: 18px; height: 18px; }
@@ -427,7 +432,7 @@
     .filter-bar { margin: 0 -16px 24px; padding: 12px 16px; }
     .filter-btn { min-height: 44px; padding: 0 18px; font-size: 1rem; }
     .apps-grid { grid-template-columns: 1fr; gap: 16px; }
-    .app-card.thumbnail { aspect-ratio: 16 / 11; }
+    .app-card.thumbnail { aspect-ratio: 4 / 3; }
 
     /* 팝업 → 바텀시트 */
     .modal-overlay { align-items: flex-end; padding: 0; }

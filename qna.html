@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="qna.css">
 </head>
-<body>
+<body class="qna-page">
 
     <header>
         <div class="logo">
@@ -30,8 +30,11 @@
 
     <div class="qna-container">
         <div class="page-header">
-            <h1>자주 묻는 질문</h1>
-            <p>방문학생 준비에 대해 궁금한 점들을 모아보았습니다.</p>
+            <div>
+                <h1>자주 묻는 질문</h1>
+                <p>방문학생 준비에 대해 궁금한 점들을 모아보았습니다.</p>
+            </div>
+            <p class="qna-count"><strong id="qnaCount">8</strong>개의 질문</p>
         </div>
 
         <div class="qna-list">
@@ -118,20 +121,42 @@
     </div>
 
     <script>
-        // 아코디언 작동 스크립트
+        // Q/A 배지를 붙이고, 질문 앞의 "Q. " 글자는 배지로 대신
+        const items = document.querySelectorAll('.qna-item');
+        items.forEach((item, i) => {
+            const btn = item.querySelector('.qna-question');
+            const span = btn.querySelector('span');
+            span.classList.add('q-text');
+            span.textContent = span.textContent.replace(/^Q\.\s*/, '');
+            btn.insertAdjacentHTML('afterbegin', '<span class="qa-badge q" aria-hidden="true">Q</span>');
+
+            const answer = item.querySelector('.qna-answer');
+            const p = answer.querySelector('p');
+            const inner = document.createElement('div');
+            inner.className = 'qna-answer-inner';
+            inner.innerHTML = '<span class="qa-badge a" aria-hidden="true">A</span>';
+            inner.appendChild(p);
+            answer.appendChild(inner);
+
+            answer.id = 'qna-answer-' + i;
+            btn.setAttribute('aria-controls', answer.id);
+            btn.setAttribute('aria-expanded', 'false');
+        });
+        document.getElementById('qnaCount').textContent = items.length;
+
+        // 아코디언: 하나를 열면 다른 답변은 닫힘
         document.querySelectorAll('.qna-question').forEach(button => {
             button.addEventListener('click', () => {
                 const qnaItem = button.parentElement;
-                
-                // 클릭된 아이템의 활성화 상태를 토글
-                qnaItem.classList.toggle('active');
-
-                // 다른 열려있는 답변 닫기 (선택 사항)
-                document.querySelectorAll('.qna-item').forEach(item => {
-                    if (item !== qnaItem) {
-                        item.classList.remove('active');
-                    }
+                const willOpen = !qnaItem.classList.contains('active');
+                items.forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('.qna-question').setAttribute('aria-expanded', 'false');
                 });
+                if (willOpen) {
+                    qnaItem.classList.add('active');
+                    button.setAttribute('aria-expanded', 'true');
+                }
             });
         });
     </script>

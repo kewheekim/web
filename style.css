@@ -23,7 +23,7 @@ ul {
 
 /* --- 2. 헤더 (네비게이션) --- */
 header {
-    background-color: #FFE600;
+    background-color: #000;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -46,13 +46,13 @@ header .logo img {
 
 header nav ul {
     display: flex;
-    gap: 30px;
+    gap: 36px;
 }
 
 header nav ul li a {
     font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
-    font-weight: 700;
-    font-size: 1.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
     white-space: nowrap;
     letter-spacing: -0.02em;
 }
@@ -76,7 +76,7 @@ header nav ul li a {
     display: block;
     width: 26px;
     height: 3px;
-    background-color: #222;
+    background-color: #FFE600;
     border-radius: 2px;
     transition: transform 0.3s ease, opacity 0.2s ease;
 }
@@ -88,8 +88,8 @@ header.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-9px) rot
 /* 중간 화면: 메뉴 글자 조금 작게 */
 @media (max-width: 1200px) {
     header { padding: 18px 32px; }
-    header nav ul { gap: 22px; }
-    header nav ul li a { font-size: 1.2rem; }
+    header nav ul { gap: 26px; }
+    header nav ul li a { font-size: 1.02rem; }
 }
 
 /* 모바일: 햄버거 메뉴 */
@@ -104,9 +104,9 @@ header.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-9px) rot
         top: 100%;
         left: 0;
         right: 0;
-        background-color: #FFE600;
-        border-top: 1px solid rgba(0, 0, 0, 0.08);
-        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        background-color: #000;
+        border-top: 1px solid rgba(255, 230, 0, 0.15);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
         max-height: 0;
         overflow: hidden;
         visibility: hidden;
@@ -127,8 +127,8 @@ header.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-9px) rot
     header nav ul li a {
         display: block;
         padding: 14px 4px;
-        font-size: 1.15rem;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        font-size: 1.05rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     header nav ul li:last-child a { border-bottom: none; }
@@ -275,50 +275,39 @@ canvas:active {
 
 
 /* ===== 메인 페이지: 검은 배경 통일 ===== */
-body.home {
+/* ===== 사이트 전체 다크 모드 ===== */
+body {
     background-color: #000;
     color: #fff;
+    color-scheme: dark;
 }
 
-/* 노란 헤더 위 메뉴는 항상 검은 글씨 */
-header,
-header nav ul li a {
-    color: #111;
-}
-
-/* 홈 화면만: 검은 상단바 + 노란 메뉴 */
-body.home header {
+/* 상단바: 모든 페이지 검은 바탕 + 노란 메뉴 */
+header {
     background-color: #000;
     border-bottom: 1px solid rgba(255, 230, 0, 0.15);
 }
 
-body.home header nav ul li a {
-    color: #FFE600;
-    transition: opacity 0.2s;
+/* 비활성 메뉴: 흐린 흰색 */
+header nav ul li a {
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.2s;
 }
 
-body.home header nav ul li a:hover {
-    opacity: 0.7;
+header nav ul li a:hover {
+    color: #fff;
+}
+
+/* 지금 보고 있는 페이지 표시 */
+/* 활성 메뉴: 브랜드 노랑 */
+header nav ul li a.active,
+header nav ul li a.active:hover {
+    color: #FFE600;
 }
 
 /* 검은색 로고 이미지를 노란색(#FFE600 근사)으로 바꾸는 필터 */
-body.home header .logo img {
+header .logo img {
     filter: brightness(0) invert(0.84) sepia(1) saturate(1500%) hue-rotate(-12deg) brightness(1);
-}
-
-body.home .menu-toggle span {
-    background-color: #FFE600;
-}
-
-@media (max-width: 900px) {
-    body.home header nav {
-        background-color: #000;
-        border-top-color: rgba(255, 230, 0, 0.15);
-        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
-    }
-    body.home header nav ul li a {
-        border-bottom-color: rgba(255, 255, 255, 0.08);
-    }
 }
 
 /* 섹션 제목 공통: 노란 점으로 포인트 */

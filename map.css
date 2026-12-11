@@ -19,19 +19,18 @@
 /* 2. 왼쪽 사이드바 (필터 + 리스트) */
 .sidebar {
     width: 380px;
-    background-color: #fff;
-    border-right: 1px solid #ddd;
+    background-color: #0A0A0A;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
     overflow-y: auto;
     z-index: 10;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
 }
 
 /* 필터 패널 */
 .filter-panel {
     padding: 25px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .filter-panel h3 {
@@ -46,16 +45,23 @@
 .filter-group label {
     display: block;
     font-size: 0.9rem;
-    color: #666;
+    color: #8B95A1;
     margin-bottom: 5px;
 }
 
 .filter-group select {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid #2C2C2C;
+    border-radius: 10px;
+    background-color: #141414;
+    color: #F2F4F6;
     font-size: 0.95rem;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #FFE600;
 }
 
 /* 결과 리스트 */
@@ -71,8 +77,8 @@
 }
 
 .uni-item {
-    background: #fff;
-    border: 1px solid #eee;
+    background: #141414;
+    border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 15px;
@@ -82,7 +88,7 @@
 
 .uni-item:hover {
     border-color: #FFE600;
-    box-shadow: 0 4px 12px rgba(255, 230, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(255, 230, 0, 0.12);
     transform: translateY(-2px);
 }
 
@@ -101,12 +107,12 @@
     margin-bottom: 10px;
 }
 
-.status-badge.available { background-color: #dcfce7; color: #166534; }
-.status-badge.conditional { background-color: #fef9c3; color: #854d0e; }
-.status-badge.deadline { background-color: #fee2e2; color: #991b1b; }
+.status-badge.available { background-color: rgba(74, 222, 128, 0.14); color: #4ADE80; }
+.status-badge.conditional { background-color: rgba(250, 204, 21, 0.14); color: #FACC15; }
+.status-badge.deadline { background-color: rgba(248, 113, 113, 0.14); color: #F87171; }
 
 .uni-item .tags span {
-    color: #666;
+    color: #8B95A1;
     font-size: 0.85rem;
     margin-right: 8px;
 }
@@ -135,7 +141,7 @@
 
 /* 독일 지도 SVG 스타일 (지도 영역을 꽉 채우고, 핀은 같은 좌표계 위에 배치) */
 .content-area {
-    background: radial-gradient(ellipse at 50% 45%, #16213A 0%, #0F172A 55%, #0A101E 100%);
+    background: radial-gradient(ellipse at 50% 45%, #1A1A1A 0%, #0A0A0A 60%, #000 100%);
 }
 
 .germany-map {
@@ -190,7 +196,8 @@
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    background: #fff;
+    background: #FFE600;
+    color: #111;
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 0.8rem;
@@ -209,14 +216,16 @@
 
 /* 4. 상세 정보 뷰 (토스/네이버 지도 스타일) */
 .detail-view {
-    --ink: #191F28;
-    --ink-2: #4E5968;
+    --ink: #F2F4F6;
+    --ink-2: #B0B8C1;
     --ink-3: #8B95A1;
-    --line: #F2F4F6;
+    --line: rgba(255, 255, 255, 0.08);
+    --card: #141414;
+    --card-2: #1E1E1E;
     position: relative;
     width: 100%;
     height: 100%;
-    background-color: #F2F4F6;
+    background-color: #000;
     overflow-y: auto;
     font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
     color: var(--ink);
@@ -235,7 +244,7 @@
     max-width: 640px;
     margin: 0 auto;
     padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(0, 0, 0, 0.88);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
@@ -256,7 +265,7 @@
     cursor: pointer;
 }
 
-.close-btn:hover { background: var(--line); }
+.close-btn:hover { background: var(--card-2); }
 
 .detail-content {
     max-width: 640px;
@@ -269,7 +278,7 @@
 
 /* 대표 사진 */
 .dt-hero {
-    background: #fff;
+    background: var(--card);
     padding: 16px 20px 0;
 }
 
@@ -279,14 +288,14 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 16px;
-    background: var(--line);
+    background: var(--card-2);
 }
 
 .dt-hero.no-img { display: none; }
 
 /* 이름 + 빠른 실행 버튼 */
 .dt-head {
-    background: #fff;
+    background: var(--card);
     padding: 20px 20px 22px;
     margin-top: -10px; /* 사진과 한 덩어리로 */
 }
@@ -334,21 +343,21 @@
     gap: 6px;
     padding: 12px 4px;
     border-radius: 14px;
-    background: #F9FAFB;
+    background: var(--card-2);
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--ink-2);
     transition: background 0.15s, transform 0.15s;
 }
 
-.dt-action:hover { background: #FFF6B3; }
+.dt-action:hover { background: #2A2A2A; }
 .dt-action:active { transform: scale(0.96); }
 
 .dt-action svg {
     width: 24px;
     height: 24px;
     fill: none;
-    stroke: var(--ink);
+    stroke: #FFE600;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -356,7 +365,7 @@
 
 /* 정보 섹션 공통 */
 .dt-section {
-    background: #fff;
+    background: var(--card);
     padding: 22px 20px 10px;
 }
 
@@ -391,7 +400,7 @@
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: #FFF9CC;
+    background: rgba(255, 230, 0, 0.12);
     display: grid;
     place-items: center;
 }
@@ -400,7 +409,7 @@
     width: 20px;
     height: 20px;
     fill: none;
-    stroke: var(--ink);
+    stroke: #FFE600;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -438,7 +447,7 @@
 .dt-chips span {
     padding: 5px 11px;
     border-radius: 999px;
-    background: var(--line);
+    background: var(--card-2);
     font-size: 0.86rem;
     font-weight: 600;
     color: var(--ink-2);
@@ -485,7 +494,7 @@
     height: 180px;
     border-radius: 14px;
     overflow: hidden;
-    background: #F7F8FA;
+    background: #0A0A0A;
     border: 1px solid var(--line);
     margin: 4px 0 4px;
 }
@@ -501,7 +510,7 @@
     padding: 7px 11px;
     border: none;
     border-radius: 10px;
-    background: var(--line);
+    background: var(--card-2);
     font-family: inherit;
     font-size: 0.82rem;
     font-weight: 600;
@@ -509,7 +518,7 @@
     cursor: pointer;
 }
 
-.dt-copy:hover { background: #E5E8EB; }
+.dt-copy:hover { background: #2A2A2A; }
 
 .dt-copy svg {
     width: 14px;
@@ -528,8 +537,8 @@
     max-width: 90%;
     padding: 12px 18px;
     border-radius: 14px;
-    background: rgba(25, 31, 40, 0.92);
-    color: #fff;
+    background: #FFE600;
+    color: #111;
     font-size: 0.92rem;
     font-weight: 600;
     opacity: 0;

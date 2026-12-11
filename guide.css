@@ -37,7 +37,7 @@
     top: 0;
     bottom: 0;
     width: 3px;
-    background: linear-gradient(to bottom, #FFE600 0%, #ddd 100%); /* 그라데이션 라인 */
+    background: linear-gradient(to bottom, #FFE600 0%, #2C2C2C 100%); /* 그라데이션 라인 */
     z-index: 0;
 }
 
@@ -64,14 +64,14 @@
     background-color: #FFE600; /* 노란색 뱃지 */
     font-weight: 800;
     font-size: 1rem;
-    box-shadow: 0 4px 15px rgba(255, 230, 0, 0.4);
+    box-shadow: 0 4px 15px rgba(255, 230, 0, 0.25);
     border: none;
 }
 
 .phase-header h2 {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #111;
+    color: #fff;
 }
 
 /* 아이템 영역 */
@@ -101,9 +101,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #fff;
+    background-color: #000;
     border: 3px solid #FFE600; /* 노란색 테두리 */
-    color: #222;
+    color: #FFE600;
     font-weight: 800;
     flex-shrink: 0;
     z-index: 2;
@@ -113,38 +113,37 @@
 /* 카드 스타일 (입체감 강화) */
 .content-card {
     flex: 1;
-    background-color: #fff;
+    background-color: #141414;
     border-radius: 20px;
     padding: 25px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* 부드러운 그림자 */
-    border: 1px solid rgba(0,0,0,0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     transition: all 0.3s ease;
 }
 
 .content-card:hover {
     transform: translateX(10px); /* 호버 시 오른쪽으로 살짝 이동 */
-    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
     border-color: #FFE600;
 }
 
 .content-card h3 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #000;
+    color: #fff;
     margin-bottom: 10px;
 }
 
 .content-card p {
-    color: #555;
+    color: #B0B8C1;
     font-size: 1rem;
     line-height: 1.7;
+    word-break: keep-all;
 }
 
 /* 안내사항 박스 (하단) */
 .info-box {
     margin-top: 100px;
-    background-color: #fcfcfc;
-    border: 2px dashed #FFE600; /* 노란색 점선 */
+    background-color: #0D0D0D;
+    border: 2px dashed rgba(255, 230, 0, 0.6); /* 노란색 점선 */
     border-radius: 25px;
     padding: 40px;
     display: flex;
@@ -165,12 +164,12 @@
 
 .info-content h3 {
     font-size: 1.3rem;
-    color: #000;
+    color: #fff;
     margin-bottom: 15px;
 }
 
 .info-content li {
-    color: #444;
+    color: #B0B8C1;
     margin-bottom: 10px;
     font-size: 1.05rem;
     display: flex;
@@ -183,3 +182,5 @@
     font-weight: bold;
     margin-right: 10px;
 }
+.content-card h3,
+.info-content li { word-break: keep-all; }
