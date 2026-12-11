@@ -28,11 +28,20 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 20px 50px;
+    position: relative;
+    z-index: 1000;
 }
 
 header .logo {
     font-weight: 700;
     font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+header .logo img {
+    display: block;
+    max-height: 48px;
+    width: auto;
 }
 
 header nav ul {
@@ -41,23 +50,106 @@ header nav ul {
 }
 
 header nav ul li a {
-    font-weight: 500;
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-weight: 700;
     font-size: 1.5rem;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+}
+
+/* 햄버거 버튼 (모바일에서만 보임) */
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: #222;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+header.nav-open .menu-toggle span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+header.nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
+header.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* 중간 화면: 메뉴 글자 조금 작게 */
+@media (max-width: 1200px) {
+    header { padding: 18px 32px; }
+    header nav ul { gap: 22px; }
+    header nav ul li a { font-size: 1.2rem; }
+}
+
+/* 모바일: 햄버거 메뉴 */
+@media (max-width: 900px) {
+    header { padding: 14px 20px; }
+    header .logo img { max-height: 38px; }
+
+    .menu-toggle { display: flex; }
+
+    header nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #FFE600;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        transition: max-height 0.35s ease, visibility 0.35s;
+    }
+
+    header.nav-open nav {
+        max-height: 400px;
+        visibility: visible;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 20px 16px;
+    }
+
+    header nav ul li a {
+        display: block;
+        padding: 14px 4px;
+        font-size: 1.15rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    header nav ul li:last-child a { border-bottom: none; }
 }
 
 .hero {
-    background-color: #FFE600;
-    display: flex;             
-    flex-direction: column;    
-    align-items: center;       
-    text-align: center;        
-    padding: 50px 20px 80px;   
+    background-color: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px 80px;
+    overflow: hidden;
 }
 
 /* 지구본 컨테이너 */
 #globe-wrapper {
-    width: 360px;
-    height: 360px;
+    width: 460px;
+    height: 460px;
+    max-width: 100%;
     margin-bottom: 20px;
     position: relative;
 }
@@ -68,6 +160,7 @@ canvas {
     height: 100%;
     cursor: grab;
     background-color: transparent; /* 투명 배경 */
+    touch-action: pan-y; /* 모바일: 세로 스크롤은 그대로, 가로로 끌면 지구본 회전 */
 }
 
 canvas:active {
@@ -87,10 +180,15 @@ canvas:active {
     margin-bottom: 20px;
 }
 
+.hero .sub-title,
+.hero .main-title {
+    color: #fff;
+}
+
 .desc {
     font-size: 1.1rem;
     font-weight: 400;
-    color: #444;
+    color: #fff;
 }
 
 
@@ -152,66 +250,179 @@ canvas:active {
 }
 
 
-/* 설명 섹션 */
-.info-section {
-    text-align: center;
-    padding: 80px 20px;
-    background-color: #fff;
+/* ===== 메인 페이지: 검은 배경 통일 ===== */
+body.home {
+    background-color: #000;
+    color: #fff;
 }
 
-.info-section h2 {
-    font-size: 1.8rem;
-    margin-bottom: 30px;
+/* 노란 헤더 위 메뉴는 항상 검은 글씨 */
+header,
+header nav ul li a {
+    color: #111;
+}
+
+/* 섹션 제목 공통: 노란 점으로 포인트 */
+.section-title {
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 14px auto 0;
+    border-radius: 50%;
+    background-color: #FFE600;
+}
+
+/* 설명 섹션 (방문학생이란?) — 완전한 검정 */
+.info-section {
+    text-align: center;
+    padding: 110px 20px 120px;
+    background-color: #000;
 }
 
 .info-section p {
-    color: #555;
+    color: rgba(255, 255, 255, 0.82);
     font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    word-break: keep-all;
 }
 
-/* --- 6. 장점 섹션 --- */
-.benefits-section {
-    background-color: #f9f9f9;
-    padding: 60px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.benefits-section h2 {
-    font-size: 1.5rem;
-    margin-bottom: 40px;
-    text-align: center;
-}
-
-.benefit-card {
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    margin-bottom: 20px;
-    max-width: 600px;
-    width: 100%;
-    text-align: center;
-    font-size: 0.95rem;
-}
-
-.benefit-card b {
+.info-section p strong {
+    color: #FFE600;
     font-weight: 700;
 }
 
-.benefit-card.left { margin-right: auto; margin-left: 10%; }
-.benefit-card.right { margin-left: auto; margin-right: 10%; }
+/* 장점 섹션 — 한 톤 밝은 검정 + 둥근 윗모서리로 구분 */
+.benefits-section {
+    --bubble-bg: #141414;
+    background-color: var(--bubble-bg);
+    border-radius: 48px 48px 0 0;
+    padding: 100px 20px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-/* 문의하기 */
+.benefits-list {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    margin-top: 20px;
+}
+
+/* 말풍선 */
+.benefit-card {
+    position: relative;
+    max-width: 520px;
+    padding: 22px 28px;
+    border-radius: 28px;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: left;
+    word-break: keep-all;
+}
+
+.benefit-card.left {
+    align-self: flex-start;
+    background-color: #FFE600;
+    color: #111;
+    font-weight: 500;
+    border-bottom-left-radius: 8px;
+}
+
+.benefit-card.right {
+    align-self: flex-end;
+    background-color: #FFE600;
+    color: #111;
+    font-weight: 500;
+    border-bottom-right-radius: 8px;
+}
+
+/* 말풍선 꼬리 */
+.benefit-card::before,
+.benefit-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    height: 22px;
+}
+
+.benefit-card.left::before {
+    left: -8px;
+    width: 22px;
+    background-color: #FFE600;
+    border-bottom-right-radius: 16px 14px;
+}
+
+.benefit-card.left::after {
+    left: -12px;
+    width: 12px;
+    background-color: var(--bubble-bg);
+    border-bottom-right-radius: 10px;
+}
+
+.benefit-card.right::before {
+    right: -8px;
+    width: 22px;
+    background-color: #FFE600;
+    border-bottom-left-radius: 16px 14px;
+}
+
+.benefit-card.right::after {
+    right: -12px;
+    width: 12px;
+    background-color: var(--bubble-bg);
+    border-bottom-left-radius: 10px;
+}
+
+/* 스크롤 등장 인터랙션 (JS가 켜졌을 때만 숨김) */
+.js .benefit-card.reveal {
+    opacity: 0;
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .benefit-card.left.reveal  { transform: translate(-40px, 24px) scale(0.92); transform-origin: bottom left; }
+.js .benefit-card.right.reveal { transform: translate(40px, 24px) scale(0.92); transform-origin: bottom right; }
+
+.js .benefit-card.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .benefit-card.reveal {
+        opacity: 1;
+        transform: none !important;
+        transition: none;
+    }
+}
+
+/* 문의하기 — 사진 위에 검은 막을 씌워 톤 통일 */
 .contact-footer {
     background-image: url(img/note.png);
     background-size: cover;
-    padding: 80px 20px;
+    background-position: center;
+    padding: 100px 20px 60px;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+body.home .contact-footer {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.9)), url(img/note.png);
 }
 
 .contact-footer h2 {
@@ -223,6 +434,9 @@ canvas:active {
     margin-bottom: 30px;
     color: #666;
 }
+
+body.home .contact-footer h2 { color: #fff; }
+body.home .contact-footer p { color: rgba(255, 255, 255, 0.75); }
 
 .contact-form {
     width: 100%;
@@ -239,9 +453,26 @@ canvas:active {
     border: none;
     border-radius: 15px;
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 1rem;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     outline: none;
+}
+
+body.home .contact-form input,
+body.home .contact-form textarea {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+body.home .contact-form input::placeholder,
+body.home .contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+body.home .contact-form input:focus,
+body.home .contact-form textarea:focus {
+    border-color: #FFE600;
 }
 
 .contact-form textarea {
@@ -315,16 +546,27 @@ canvas:active {
 /* 반응형 (모바일)*/
 @media (max-width: 768px) {
     #globe-wrapper {
-        width: 280px;
-        height: 280px;
+        width: 320px;
+        height: 320px;
     }
+
+    .hero { padding: 30px 20px 60px; }
+    .info-section { padding: 80px 20px 90px; }
+    .info-section p br { display: none; }
+    .benefits-section { padding: 70px 16px 90px; border-radius: 32px 32px 0 0; }
+    .benefit-card { max-width: 88%; padding: 18px 22px; font-size: 0.95rem; }
+    .benefit-card br { display: none; }
+    .section-title { font-size: 1.6rem; }
+    .main-title { font-size: 1.7rem; }
+    .desc { font-size: 1rem; }
     
     .image-nav {
         flex-direction: column;
         height: auto;
     }
     
-    .card {
+    .image-nav .card {
+        flex: none;
         height: 200px;
     }
 }

@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add('js');</script>
     <title>Freemover - 독일 방문학생</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 
     <header>
         <div class="logo">
@@ -19,7 +21,7 @@
         </div>
         <nav>
             <ul>
-                <li><a href="#">방문학생이란?</a></li>
+                <li><a href="#about">방문학생이란?</a></li>
                 <li><a href="map.html">학교 찾기</a></li>
                 <li><a href="guide.html">지원 가이드</a></li>
                 <li><a href="info.html">생활 정보</a></li>
@@ -59,30 +61,32 @@
 </section>
 
 
-    <section class="info-section">
-        <h2>방문학생이란?</h2>
+    <section class="info-section" id="about">
+        <h2 class="section-title">방문학생이란?</h2>
         <p>
             본인이 원하는 대학교를 선택하고 해당 대학교 측에서 제공하는 학기 수를<br>
             본인이 선택하여 허가받은 뒤 그 기간 동안 공부하는 제도입니다.<br>
-            교환학생, 유학을 가지 못하더라도 방문학생을 준비해서<br>
+            교환학생, 유학을 가지 못하더라도 <strong>방문학생</strong>을 준비해서<br>
             새로운 경험을 시작해보세요!
         </p>
     </section>
 
     <section class="benefits-section">
-        <h2>방문학생의 장점</h2>
-        <div class="benefit-card left">
-            외국대학에서 현지 학생들과 함께 수학하고 교류함으로써<br>
-            외국인과의 교류는 물론 견문을 넓히고 자연스럽게 외국 문화를<br>
-            체험하며 국제파의 소양을 키울 수 있어요
-        </div>
-        <div class="benefit-card right">
-            새로운 상황에서 스스로 결정하고 행동하며<br>
-            독립적인 생활을 함으로서 인간적 성숙의 계기가 돼요
-        </div>
-        <div class="benefit-card left">
-            유학이나 취업과 같은 장래 진로 선택에<br>
-            실질적인 도움이 돼요
+        <h2 class="section-title">방문학생의 장점</h2>
+        <div class="benefits-list">
+            <div class="benefit-card left reveal">
+                외국대학에서 현지 학생들과 함께 수학하고 교류함으로써<br>
+                외국인과의 교류는 물론 견문을 넓히고 자연스럽게 외국 문화를<br>
+                체험하며 국제파의 소양을 키울 수 있어요
+            </div>
+            <div class="benefit-card right reveal">
+                새로운 상황에서 스스로 결정하고 행동하며<br>
+                독립적인 생활을 함으로써 인간적 성숙의 계기가 돼요
+            </div>
+            <div class="benefit-card left reveal">
+                유학이나 취업과 같은 장래 진로 선택에<br>
+                실질적인 도움이 돼요
+            </div>
         </div>
     </section>
 
@@ -104,6 +108,8 @@
         <span class="top-text">TOP</span>
     </button>
 
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
     <script>
         // 플로팅 버튼 스크롤 함수
         function scrollToTop() {
@@ -113,175 +119,276 @@
             });
         }
 
-        // 지구본 스크립트
-        const canvas = document.getElementById('globeCanvas');
-        const container = document.getElementById('globe-wrapper');
-        const ctx = canvas.getContext('2d');
+        // ===== 지구본 + 한국 → 독일 비행 애니메이션 =====
+        (function () {
+            const canvas = document.getElementById('globeCanvas');
+            const container = document.getElementById('globe-wrapper');
+            const ctx = canvas.getContext('2d');
+            const hasD3 = typeof d3 !== 'undefined';
+            if (!hasD3) return;
 
-        let width, height, centerX, centerY, radius;
-        let isDragging = false;
-        let rotation = 0;
-        let targetRotation = null;
-        let autoRotate = true;
-        let dragStart = { x: 0, rotation: 0 };
-        
-        const germanyLat = 51;
-        const germanyLon = 10;
+            const YELLOW = '#FFE600';
+            const SEOUL = [126.98, 37.57];
+            const GERMANY = [8.68, 50.11]; // 프랑크푸르트
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const continents = [
-            { points: [[71, 25], [70, 30], [60, 30], [55, 35], [50, 40], [48, 15], [43, 10], [36, -10], [36, -5], [40, 0], [43, 5], [45, 10], [50, 10], [55, 15], [60, 20], [65, 25], [71, 25]] },
-            { points: [[35, 10], [30, 15], [20, 20], [10, 25], [0, 30], [-10, 35], [-20, 35], [-30, 30], [-35, 20], [-30, 15], [-20, 10], [-10, 5], [0, 0], [10, -5], [15, -10], [20, -15], [30, -10], [35, 0], [35, 10]] },
-            { points: [[75, 60], [70, 80], [60, 100], [50, 120], [40, 130], [30, 140], [20, 140], [10, 130], [10, 100], [15, 80], [25, 70], [35, 60], [45, 50], [55, 45], [65, 50], [70, 55], [75, 60]] },
-            { points: [[70, -100], [65, -90], [60, -80], [55, -75], [50, -70], [45, -75], [40, -80], [35, -90], [30, -100], [25, -105], [20, -100], [15, -95], [20, -110], [30, -120], [40, -125], [50, -130], [60, -140], [65, -135], [70, -120], [70, -100]] },
-            { points: [[10, -80], [5, -75], [0, -70], [-10, -65], [-20, -60], [-30, -65], [-40, -70], [-50, -75], [-55, -70], [-50, -60], [-40, -50], [-30, -45], [-20, -40], [-10, -45], [0, -50], [5, -60], [10, -70], [10, -80]] },
-            { points: [[-10, 140], [-15, 145], [-25, 150], [-35, 145], [-40, 140], [-35, 130], [-30, 120], [-25, 115], [-15, 120], [-10, 130], [-10, 140]] },
-        ];
+            // 항로의 중간 지점을 화면 중앙에 오도록 지구본 방향을 잡음
+            const routeInterp = d3.geoInterpolate(SEOUL, GERMANY);
+            const mid = routeInterp(0.5);
+            const baseRotate = [-mid[0], -mid[1] + 14, 0];
 
-        function updateSize() {
-            width = container.clientWidth;
-            height = container.clientHeight;
-            const dpr = window.devicePixelRatio || 1;
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
-            ctx.scale(dpr, dpr);
-            canvas.style.width = width + 'px';
-            canvas.style.height = height + 'px';
-            centerX = width / 2;
-            centerY = height / 2;
-            radius = Math.min(width, height) * 0.48; 
-        }
+            const projection = d3.geoOrthographic().clipAngle(90).precision(0.4);
+            const path = d3.geoPath(projection, ctx);
+            const graticule = d3.geoGraticule10();
+            let land = null;
 
-        window.addEventListener('resize', updateSize);
-        updateSize();
+            let width, height, cx, cy, R, dpr;
 
-        function drawGlobe() {
-            if (autoRotate && !isDragging) {
-                rotation += 0.2;
-            } else if (!isDragging && targetRotation !== null) {
-                const diff = targetRotation - rotation;
-                if (Math.abs(diff) > 0.5) {
-                    rotation += diff * 0.1;
-                } else {
-                    rotation = targetRotation;
-                    targetRotation = null;
+            function resize() {
+                width = container.clientWidth;
+                height = container.clientHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                cx = width / 2;
+                cy = height / 2;
+                R = Math.min(width, height) * 0.4;
+                projection.translate([cx, cy]).scale(R);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            // 세계 지도 데이터 (50m: 해안선이 섬세함, 실패하면 110m)
+            fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-50m.json')
+                .then(r => r.ok ? r.json() : Promise.reject())
+                .catch(() => fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json').then(r => r.json()))
+                .then(world => { land = topojson.feature(world, world.objects.land); })
+                .catch(() => { /* 지도 없이 격자만 표시 */ });
+
+            // ----- 드래그로 회전 -----
+            let dragOffset = [0, 0];
+            let dragging = false;
+            let dragStart = null;
+            let lastInteraction = -Infinity;
+
+            canvas.addEventListener('pointerdown', (e) => {
+                dragging = true;
+                dragStart = { x: e.clientX, y: e.clientY, off: dragOffset.slice() };
+                canvas.setPointerCapture(e.pointerId);
+            });
+            canvas.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const k = 0.35;
+                dragOffset = [
+                    dragStart.off[0] + (e.clientX - dragStart.x) * k,
+                    Math.max(-40, Math.min(40, dragStart.off[1] - (e.clientY - dragStart.y) * k))
+                ];
+            });
+            const endDrag = () => { dragging = false; lastInteraction = performance.now(); };
+            canvas.addEventListener('pointerup', endDrag);
+            canvas.addEventListener('pointercancel', endDrag);
+
+            // ----- 좌표 계산 (고도 포함) -----
+            // 지표면 위로 h만큼 떠 있는 점의 화면 좌표와 앞/뒤 여부
+            function project3D(lonlat, h) {
+                const r = d3.geoRotation(projection.rotate())(lonlat);
+                const lam = r[0] * Math.PI / 180, phi = r[1] * Math.PI / 180;
+                const s = R * (1 + h);
+                const x = cx + s * Math.cos(phi) * Math.sin(lam);
+                const y = cy - s * Math.sin(phi);
+                const z = Math.cos(phi) * Math.cos(lam);
+                const outside = (1 + h) * Math.sqrt(Math.max(0, 1 - z * z)) > 1;
+                return { x, y, visible: z > 0 || outside };
+            }
+
+            const ARC_HEIGHT = 0.16;
+            const altitude = t => ARC_HEIGHT * Math.sin(Math.PI * t);
+            const routePoint = t => project3D(routeInterp(t), altitude(t));
+
+            function strokeRoute(t0, t1, style, width, dash) {
+                ctx.save();
+                ctx.strokeStyle = style;
+                ctx.lineWidth = width;
+                ctx.lineCap = 'round';
+                ctx.setLineDash(dash || []);
+                ctx.beginPath();
+                let pen = false;
+                const steps = Math.max(2, Math.ceil((t1 - t0) * 120));
+                for (let i = 0; i <= steps; i++) {
+                    const p = routePoint(t0 + (t1 - t0) * i / steps);
+                    if (!p.visible) { pen = false; continue; }
+                    if (pen) ctx.lineTo(p.x, p.y); else { ctx.moveTo(p.x, p.y); pen = true; }
                 }
-            }
-
-            ctx.clearRect(0, 0, width, height);
-
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(255, 255, 255, 0.1)"; 
-            ctx.fill();
-            ctx.strokeStyle = "#333333"; 
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-
-            ctx.strokeStyle = "rgba(51, 51, 51, 0.3)";
-            ctx.lineWidth = 1;
-            for (let lat = -60; lat <= 60; lat += 30) {
-                ctx.beginPath();
-                const latRad = (lat * Math.PI) / 180;
-                const latRadius = radius * Math.cos(latRad);
-                const y = centerY - radius * Math.sin(latRad);
-                ctx.ellipse(centerX, y, latRadius, latRadius * 0.3, 0, 0, Math.PI * 2);
                 ctx.stroke();
+                ctx.restore();
             }
 
-            for (let lon = 0; lon < 360; lon += 30) {
+            function drawPlane(x, y, angle, size) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.scale(size / 24, size / 24);
+                ctx.shadowColor = 'rgba(255, 230, 0, 0.9)';
+                ctx.shadowBlur = 12;
+                ctx.fillStyle = '#fff';
+                // 기수가 +x 방향을 향하는 비행기 실루엣
                 ctx.beginPath();
-                let first = true;
-                for (let lat = -90; lat <= 90; lat += 5) {
-                    const adjustedLon = lon + rotation;
-                    const latRad = (lat * Math.PI) / 180;
-                    const lonRad = (adjustedLon * Math.PI) / 180;
-                    const x = centerX + radius * Math.cos(latRad) * Math.sin(lonRad);
-                    const y = centerY - radius * Math.sin(latRad);
-                    const z = radius * Math.cos(latRad) * Math.cos(lonRad);
-
-                    if (z > 0) {
-                        if (first) {
-                            ctx.moveTo(x, y);
-                            first = false;
-                        } else {
-                            ctx.lineTo(x, y);
-                        }
-                    } else {
-                        first = true;
-                    }
-                }
-                ctx.stroke();
-            }
-
-            continents.forEach(continent => {
-                ctx.beginPath();
-                let firstPoint = true;
-                continent.points.forEach(([lat, lon]) => {
-                    const adjustedLon = lon + rotation;
-                    const latRad = (lat * Math.PI) / 180;
-                    const lonRad = (adjustedLon * Math.PI) / 180;
-                    const x = centerX + radius * Math.cos(latRad) * Math.sin(lonRad);
-                    const y = centerY - radius * Math.sin(latRad);
-                    const z = radius * Math.cos(latRad) * Math.cos(lonRad);
-
-                    if (z > 0) {
-                        if (firstPoint) {
-                            ctx.moveTo(x, y);
-                            firstPoint = false;
-                        } else {
-                            ctx.lineTo(x, y);
-                        }
-                    }
-                });
-                ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; 
+                ctx.moveTo(12, 0);
+                ctx.quadraticCurveTo(11, -1.6, 7, -1.6);
+                ctx.lineTo(2, -1.6);
+                ctx.lineTo(-3, -10);
+                ctx.lineTo(-6, -10);
+                ctx.lineTo(-3, -1.6);
+                ctx.lineTo(-8, -1.6);
+                ctx.lineTo(-10.5, -5);
+                ctx.lineTo(-12.5, -5);
+                ctx.lineTo(-11, 0);
+                ctx.lineTo(-12.5, 5);
+                ctx.lineTo(-10.5, 5);
+                ctx.lineTo(-8, 1.6);
+                ctx.lineTo(-3, 1.6);
+                ctx.lineTo(-6, 10);
+                ctx.lineTo(-3, 10);
+                ctx.lineTo(2, 1.6);
+                ctx.lineTo(7, 1.6);
+                ctx.quadraticCurveTo(11, 1.6, 12, 0);
+                ctx.closePath();
                 ctx.fill();
-                ctx.strokeStyle = "#333333";
+                ctx.restore();
+            }
+
+            function drawCity(lonlat, label, align, now, phase) {
+                const p = project3D(lonlat, 0);
+                if (!p.visible) return;
+                // 퍼져나가는 링
+                const pulse = ((now / 1600) + phase) % 1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 4 + pulse * 14, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(255, 230, 0, ${0.7 * (1 - pulse)})`;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+                // 점
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = YELLOW;
+                ctx.fill();
+                // 이름
+                ctx.font = "700 13px 'Pretendard', 'Noto Sans KR', sans-serif";
+                ctx.fillStyle = '#fff';
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = align;
+                ctx.fillText(label, p.x + (align === 'left' ? 10 : -10), p.y + 1);
+            }
+
+            // ----- 그리기 -----
+            const FLIGHT = 5200, HOLD = 1400, CYCLE = FLIGHT + HOLD;
+            const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+            function frame(now) {
+                // 지구본 방향: 천천히 좌우로 흔들림 + 드래그한 만큼 회전, 손을 떼면 서서히 복귀
+                const sway = reduceMotion ? 0 : Math.sin(now / 4200) * 16;
+                if (!dragging && now - lastInteraction > 2500) {
+                    dragOffset[0] *= 0.97;
+                    dragOffset[1] *= 0.97;
+                }
+                projection.rotate([baseRotate[0] + sway + dragOffset[0], baseRotate[1] + dragOffset[1], 0]);
+
+                ctx.clearRect(0, 0, width, height);
+
+                // 대기 빛 번짐
+                const glow = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.28);
+                glow.addColorStop(0, 'rgba(255, 230, 0, 0.22)');
+                glow.addColorStop(0.35, 'rgba(255, 230, 0, 0.07)');
+                glow.addColorStop(1, 'rgba(255, 230, 0, 0)');
+                ctx.fillStyle = glow;
+                ctx.fillRect(0, 0, width, height);
+
+                // 구체 (빛이 왼쪽 위에서 비추는 느낌)
+                const shade = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.1, cx, cy, R);
+                shade.addColorStop(0, '#2a2a2a');
+                shade.addColorStop(0.6, '#121212');
+                shade.addColorStop(1, '#050505');
+                ctx.beginPath();
+                path({ type: 'Sphere' });
+                ctx.fillStyle = shade;
+                ctx.fill();
+
+                // 경위선
+                ctx.beginPath();
+                path(graticule);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+
+                // 대륙
+                if (land) {
+                    ctx.beginPath();
+                    path(land);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+                    ctx.lineWidth = 0.6;
+                    ctx.stroke();
+                }
+
+                // 테두리
+                ctx.beginPath();
+                path({ type: 'Sphere' });
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
                 ctx.lineWidth = 1;
                 ctx.stroke();
-            });
 
-            const adjustedGermanyLon = germanyLon + rotation;
-            const gerLatRad = (germanyLat * Math.PI) / 180;
-            const gerLonRad = (adjustedGermanyLon * Math.PI) / 180;
-            const gx = centerX + radius * Math.cos(gerLatRad) * Math.sin(gerLonRad);
-            const gy = centerY - radius * Math.sin(gerLatRad);
-            const gz = radius * Math.cos(gerLatRad) * Math.cos(gerLonRad);
+                // 항로
+                const c = reduceMotion ? FLIGHT * 0.6 : now % CYCLE;
+                const t = ease(Math.min(c / FLIGHT, 1));
+                const fade = c > FLIGHT ? 1 - (c - FLIGHT) / HOLD : 1;
 
-            if (gz > 0) {
-                ctx.beginPath();
-                ctx.arc(gx, gy, 8, 0, Math.PI * 2);
-                ctx.fillStyle = "#222"; 
-                ctx.fill();
-                
-                ctx.fillStyle = "#222";
-                ctx.font = "700 16px 'Noto Sans KR', sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillText("Germany", gx, gy - 15);
+                strokeRoute(0, 1, 'rgba(255, 255, 255, 0.3)', 1, [3, 5]);
+                if (t > 0) {
+                    ctx.save();
+                    ctx.globalAlpha = fade;
+                    strokeRoute(Math.max(0, t - 0.45), t, 'rgba(255, 230, 0, 0.25)', 6);
+                    strokeRoute(0, t, YELLOW, 2);
+                    ctx.restore();
+                }
+
+                drawCity(SEOUL, 'Seoul', 'left', now, 0);
+                drawCity(GERMANY, 'Germany', 'right', now, 0.5);
+
+                // 비행기
+                if (c <= FLIGHT || reduceMotion) {
+                    const p = routePoint(t);
+                    const q = routePoint(Math.min(1, t + 0.01));
+                    const b = routePoint(Math.max(0, t - 0.01));
+                    if (p.visible) {
+                        const angle = Math.atan2(q.y - b.y, q.x - b.x);
+                        drawPlane(p.x, p.y, angle, Math.max(18, R * 0.12));
+                    }
+                }
+
+                requestAnimationFrame(frame);
             }
-            requestAnimationFrame(drawGlobe);
-        }
+            requestAnimationFrame(frame);
+        })();
 
-        canvas.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            autoRotate = false;
-            dragStart.x = e.clientX;
-            dragStart.rotation = rotation;
-        });
-
-        canvas.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            const deltaX = e.clientX - dragStart.x;
-            rotation = dragStart.rotation + deltaX * 0.5;
-        });
-
-        const stopDragging = () => {
-            isDragging = false;
-        };
-
-        canvas.addEventListener('mouseup', stopDragging);
-        canvas.addEventListener('mouseleave', stopDragging);
-
-        drawGlobe();
+        // ===== 장점 말풍선: 스크롤하면 하나씩 등장 =====
+        (function () {
+            const cards = document.querySelectorAll('.benefit-card.reveal');
+            if (!('IntersectionObserver' in window)) {
+                cards.forEach(c => c.classList.add('is-visible'));
+                return;
+            }
+            const io = new IntersectionObserver((entries) => {
+                const shown = entries.filter(e => e.isIntersecting);
+                shown.forEach((e, i) => {
+                    e.target.style.transitionDelay = (i * 0.25) + 's';
+                    e.target.classList.add('is-visible');
+                    io.unobserve(e.target);
+                });
+            }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+            cards.forEach(c => io.observe(c));
+        })();
 
         function handleContactSubmit(event) {
     // 폼 제출 시 페이지가 새로고침되는 것 방지
@@ -302,5 +409,6 @@
     return false;
 }
     </script>
+    <script src="menu.js"></script>
 </body>
 </html>

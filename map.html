@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
     <link rel="stylesheet" href="style.css"> <link rel="stylesheet" href="map.css">
 </head>
 <body class="map-page-body">
@@ -19,7 +20,7 @@
     </div>
     <nav>
         <ul>
-            <li><a href="index.html">방문학생이란?</a></li>
+            <li><a href="index.html#about">방문학생이란?</a></li>
             <li><a href="map.html" class="active">학교 찾기</a></li>
             <li><a href="guide.html">지원 가이드</a></li>
             <li><a href="info.html">생활 정보</a></li>
@@ -65,17 +66,19 @@
         <div class="content-area">
             
             <div id="mapView" class="map-view">
-                <svg viewBox="0 0 400 500" class="germany-map">
-                <path d="M105,40 L120,20 L160,10 L210,20 L240,10 L280,30 L320,20 L350,60 L330,120 L370,180 L380,250 L350,320 L370,400 L330,480 L250,490 L180,470 L100,490 L40,450 L20,380 L50,300 L30,220 L60,150 L40,80 L80,50 Z" 
-              fill="#1A2332" stroke="#4A5568" stroke-width="1.5"/>
-                </svg>
+                <svg id="germanyMap" class="germany-map" role="img" aria-label="독일 지도"></svg>
             <div id="pinsContainer"></div>
             </div>
 
             <div id="detailView" class="detail-view hidden">
-                <button id="closeDetail" class="close-btn">← 지도로 돌아가기</button>
-                <div class="detail-content" id="detailContent">
-                    </div>
+                <div class="detail-topbar">
+                    <button id="closeDetail" class="close-btn" type="button" aria-label="지도로 돌아가기">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                        지도
+                    </button>
+                </div>
+                <div class="detail-content" id="detailContent"></div>
+                <div id="toast" class="toast" role="status" aria-live="polite"></div>
             </div>
 
         </div>
@@ -91,7 +94,7 @@ const universities = [
         statusText: "방문학생 가능",
         tags: ["순수미술", "시각디자인"], // 태그를 전공 필터와 일치시킴
         city: "Berlin",
-        position: { top: "120px", left: "310px" },
+        coords: [13.326, 52.517], // [경도, 위도]
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7J4f8M8CdeV88WpUq8GGfe1yht7U5veF7Bg&",
         website: "https://www.udk-berlin.de",
         applicationPeriod: "2024년 11월 1일 - 2025년 1월 15일",
@@ -107,7 +110,7 @@ const universities = [
         statusText: "조건부 가능",
         tags: ["시각디자인", "산업디자인"],
         city: "Potsdam",
-        position: { top: "135px", left: "295px" },
+        coords: [13.051, 52.413], // [경도, 위도]
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeVXww3pTPgEdQsAO9EUW-Tq49rvm3wjiiuQ&s",
         website: "https://www.fh-potsdam.de",
         applicationPeriod: "2024년 12월 1일 - 2025년 2월 1일",
@@ -123,7 +126,7 @@ const universities = [
         statusText: "방문학생 가능",
         tags: ["미디어아트"],
         city: "Karlsruhe",
-        position: { top: "390px", left: "95px" },
+        coords: [8.384, 49.002], // [경도, 위도]
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeccYvNPjLetSEQL5TCzAJgE4yYCyau4Jkbg&s",
         website: "https://www.hfg-karlsruhe.de",
         applicationPeriod: "2024년 11월 15일 - 2025년 1월 31일",
@@ -139,7 +142,7 @@ const universities = [
         statusText: "방문학생 가능",
         tags: ["산업디자인"],
         city: "Halle",
-        position: { top: "45%", left: "62%" },
+        coords: [11.969, 51.498], // [경도, 위도]
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv32nKwoQB-_8q7Kg0ijHkgrPOTypCMKWIlw&s",
         website: "https://www.burg-halle.de",
         applicationPeriod: "2024년 11월 1일 - 2025년 1월 15일",
@@ -156,7 +159,7 @@ const universities = [
         statusText: "방문학생 가능",
         tags: ["산업디자인", "미디어아트"],
         city: "Köln",
-        position: { top: "270px", left: "65px" }, // 독일 서부 (쾰른)
+        coords: [6.963, 50.924], // [경도, 위도]
         image: "https://kisd.de/wp-content/uploads/2021/10/bild1-1024x768.jpg",
         website: "https://kisd.de",
         applicationPeriod: "2024년 10월 1일 - 11월 30일",
@@ -172,7 +175,7 @@ const universities = [
         statusText: "방문학생 가능",
         tags: ["시각디자인", "산업디자인"],
         city: "Schwäbisch Gmünd",
-        position: { top: "405px", left: "175px" }, // 독일 남부 (슈투트가르트 근처)
+        coords: [9.800, 48.800], // [경도, 위도]
         image: "https://germandesigngraduates.com/wp-content/uploads/2025/05/innenhof_hfg_726158e8ea3fda07d713598208d65bb3.webp",
         website: "https://www.hfg-gmuend.de",
         applicationPeriod: "2024년 11월 1일 - 12월 15일",
@@ -188,7 +191,7 @@ const universities = [
         statusText: "조건부 가능",
         tags: ["시각디자인", "미디어아트"],
         city: "Hannover",
-        position: { top: "185px", left: "170px" }, // 독일 북서부 (하노버)
+        coords: [9.811, 52.319], // [경도, 위도]
         image: "https://wirtschaftsstandort-hannover.de/wp-content/uploads/2024/03/Hochschule-Hannover-Titelbild-1140x1140.png",
         website: "https://www.hs-hannover.de",
         applicationPeriod: "2024년 10월 15일 - 2025년 1월 1일",
@@ -204,7 +207,7 @@ const universities = [
         statusText: "방문학생 가능",
         tags: ["시각디자인", "산업디자인"],
         city: "Düsseldorf",
-        position: { top: "250px", left: "55px" }, // 독일 서부 (뒤셀도르프)
+        coords: [6.791, 51.247], // [경도, 위도]
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtsIuk5-PzU81Indu2SVpESfgBbPMd9dm2Bw&s",
         website: "https://design.hs-duesseldorf.de",
         applicationPeriod: "2024년 11월 1일 - 2025년 1월 15일",
@@ -252,8 +255,8 @@ function render() {
         const pin = document.createElement('div');
         pin.className = 'map-pin';
         pin.id = `pin-${uni.id}`;
-        pin.style.top = uni.position.top;
-        pin.style.left = uni.position.left;
+        pin.dataset.lon = uni.coords[0];
+        pin.dataset.lat = uni.coords[1];
         pin.innerHTML = `
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M12 0C7.58 0 4 3.58 4 8C4 14 12 24 12 24C12 24 20 14 20 8C20 3.58 16.42 0 12 0Z" fill="#FBBF24"/>
@@ -263,40 +266,149 @@ function render() {
         pin.onclick = () => showDetail(uni);
         pinsContainer.appendChild(pin);
     });
+    if (typeof placePins === 'function') placePins();
 }
 
 // 필터 변경 시 재렌더링
 regionFilter.addEventListener('change', render);
 majorFilter.addEventListener('change', render);
 
+        // ----- 상세 정보 (토스/네이버 지도 스타일) -----
+        const ICON = {
+            globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
+            route: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+            mail:  '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>',
+            phone: '<svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>',
+            pin:   '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+            cal:   '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+            book:  '<svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>',
+            check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+            copy:  '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>'
+        };
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(showToast.timer);
+            showToast.timer = setTimeout(() => t.classList.remove('show'), 1800);
+        }
+
+        function copyText(text, label) {
+            const done = () => showToast(`${label} 복사했어요`);
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(done).catch(() => showToast('복사하지 못했어요'));
+            } else {
+                showToast('복사하지 못했어요');
+            }
+        }
+
         function showDetail(uni) {
             // 지도 숨기고 상세 보여주기
             mapView.classList.add('hidden');
             detailView.classList.remove('hidden');
+            detailView.scrollTop = 0;
+            if (window.innerWidth <= 900) {
+                document.querySelector('.content-area').scrollIntoView({ behavior: 'smooth' });
+            }
 
-            // 상세 내용 채우기
+            const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(uni.address);
+            const tel = uni.internationalOffice.phone.replace(/[^+\d]/g, '');
+            const host = uni.website.replace(/^https?:\/\//, '');
+
             detailContent.innerHTML = `
-                <div class="detail-header">
-                    <img src="${uni.image}" alt="${uni.name}">
-                    <div class="detail-title">
-                        <h2>${uni.name}</h2>
+                <div class="dt-hero">
+                    <img src="${uni.image}" alt="${uni.name} 캠퍼스" onerror="this.parentNode.classList.add('no-img'); this.remove();">
+                </div>
+
+                <section class="dt-head">
+                    <p class="dt-city">${uni.city} · 독일</p>
+                    <h2 class="dt-name">${uni.name}</h2>
+                    <div class="dt-meta">
                         <span class="status-badge ${uni.status}">${uni.statusText}</span>
+                        ${uni.tags.map(t => `<span class="dt-tag">#${t}</span>`).join('')}
                     </div>
-                </div>
-                <div class="detail-info">
-                    <p><strong>📍 위치:</strong> ${uni.address}</p>
-                    <p><strong>🌐 웹사이트:</strong> <a href="${uni.website}" target="_blank">${uni.website}</a></p>
-                    <p><strong>📅 지원 기간:</strong> ${uni.applicationPeriod}</p>
-                    <hr>
-                    <h3>학과 정보</h3>
-                    <div class="tags">${uni.departments.map(d => `<span>${d}</span>`).join('')}</div>
-                    <h3>제출 서류</h3>
-                    <ul>${uni.requiredDocuments.map(doc => `<li>${doc}</li>`).join('')}</ul>
-                    <h3>International Office</h3>
-                    <p>📧 ${uni.internationalOffice.email}</p>
-                    <p>📞 ${uni.internationalOffice.phone}</p>
-                </div>
+
+                    <div class="dt-actions">
+                        <a class="dt-action" href="${uni.website}" target="_blank" rel="noopener">${ICON.globe}<span>웹사이트</span></a>
+                        <a class="dt-action" href="${mapsUrl}" target="_blank" rel="noopener">${ICON.route}<span>길찾기</span></a>
+                        <a class="dt-action" href="mailto:${uni.internationalOffice.email}">${ICON.mail}<span>이메일</span></a>
+                        <a class="dt-action" href="tel:${tel}">${ICON.phone}<span>전화</span></a>
+                    </div>
+                </section>
+
+                <section class="dt-section">
+                    <h3 class="dt-h">지원 정보</h3>
+                    <div class="dt-row">
+                        <span class="dt-ico">${ICON.cal}</span>
+                        <div class="dt-row-body">
+                            <span class="dt-label">지원 기간</span>
+                            <span class="dt-value">${uni.applicationPeriod}</span>
+                        </div>
+                    </div>
+                    <div class="dt-row">
+                        <span class="dt-ico">${ICON.book}</span>
+                        <div class="dt-row-body">
+                            <span class="dt-label">지원 가능 학과</span>
+                            <div class="dt-chips">${uni.departments.map(d => `<span>${d}</span>`).join('')}</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dt-section">
+                    <h3 class="dt-h">제출 서류 <em>${uni.requiredDocuments.length}개</em></h3>
+                    <ul class="dt-checklist">
+                        ${uni.requiredDocuments.map(doc => `<li><span class="dt-check">${ICON.check}</span>${doc}</li>`).join('')}
+                    </ul>
+                </section>
+
+                <section class="dt-section">
+                    <h3 class="dt-h">위치</h3>
+                    <div class="dt-location">
+                        <div class="dt-minimap" id="dtMiniMap"></div>
+                        <div class="dt-row dt-row-flat">
+                            <span class="dt-ico">${ICON.pin}</span>
+                            <div class="dt-row-body">
+                                <span class="dt-value">${uni.address}</span>
+                            </div>
+                            <button type="button" class="dt-copy" data-copy="${uni.address}" data-label="주소를">${ICON.copy}복사</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dt-section">
+                    <h3 class="dt-h">International Office</h3>
+                    <div class="dt-row">
+                        <span class="dt-ico">${ICON.mail}</span>
+                        <div class="dt-row-body">
+                            <span class="dt-label">이메일</span>
+                            <a class="dt-value dt-link" href="mailto:${uni.internationalOffice.email}">${uni.internationalOffice.email}</a>
+                        </div>
+                        <button type="button" class="dt-copy" data-copy="${uni.internationalOffice.email}" data-label="이메일을">${ICON.copy}복사</button>
+                    </div>
+                    <div class="dt-row">
+                        <span class="dt-ico">${ICON.phone}</span>
+                        <div class="dt-row-body">
+                            <span class="dt-label">전화</span>
+                            <a class="dt-value dt-link" href="tel:${tel}">${uni.internationalOffice.phone}</a>
+                        </div>
+                        <button type="button" class="dt-copy" data-copy="${uni.internationalOffice.phone}" data-label="전화번호를">${ICON.copy}복사</button>
+                    </div>
+                    <div class="dt-row">
+                        <span class="dt-ico">${ICON.globe}</span>
+                        <div class="dt-row-body">
+                            <span class="dt-label">홈페이지</span>
+                            <a class="dt-value dt-link" href="${uni.website}" target="_blank" rel="noopener">${host}</a>
+                        </div>
+                    </div>
+                </section>
             `;
+
+            detailContent.querySelectorAll('.dt-copy').forEach(btn => {
+                btn.addEventListener('click', () => copyText(btn.dataset.copy, btn.dataset.label));
+            });
+
+            if (typeof drawMiniMap === 'function') drawMiniMap(uni);
         }
 
         // 지도로 돌아가기 버튼 이벤트
@@ -313,5 +425,120 @@ majorFilter.addEventListener('change', render);
     render();
 
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script>
+// ===== 섬세한 독일 지도 (실제 국경 데이터) =====
+const mapSvg = document.getElementById('germanyMap');
+const mapViewEl = document.getElementById('mapView');
+let mapProjection = null;
+let mapData = null;
+
+// 지도에 표시할 주요 도시 (참고용 라벨)
+const refCities = [
+    { name: 'Hamburg', coords: [9.99, 53.55] },
+    { name: 'München', coords: [11.58, 48.14] },
+    { name: 'Frankfurt', coords: [8.68, 50.11] },
+    { name: 'Dresden', coords: [13.74, 51.05] }
+];
+
+function drawMap() {
+    if (!mapData || typeof d3 === 'undefined') return;
+    const W = mapViewEl.clientWidth, H = mapViewEl.clientHeight;
+    if (!W || !H) return;
+    const pad = Math.min(W, H) * 0.08;
+
+    mapProjection = d3.geoMercator().fitExtent([[pad, pad], [W - pad, H - pad]], mapData.germany);
+    const path = d3.geoPath(mapProjection);
+    const svg = d3.select(mapSvg).attr('viewBox', `0 0 ${W} ${H}`);
+    svg.selectAll('*').remove();
+
+    const defs = svg.append('defs');
+    const grad = defs.append('linearGradient').attr('id', 'deFill').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 1);
+    grad.append('stop').attr('offset', '0%').attr('stop-color', '#25324A');
+    grad.append('stop').attr('offset', '100%').attr('stop-color', '#18223A');
+    const glow = defs.append('filter').attr('id', 'deGlow').attr('x', '-20%').attr('y', '-20%').attr('width', '140%').attr('height', '140%');
+    glow.append('feGaussianBlur').attr('stdDeviation', 10).attr('result', 'b');
+    const m = glow.append('feMerge');
+    m.append('feMergeNode').attr('in', 'b');
+    m.append('feMergeNode').attr('in', 'SourceGraphic');
+
+    // 경위선
+    svg.append('path')
+        .attr('d', path(d3.geoGraticule().step([1, 1])()))
+        .attr('fill', 'none').attr('stroke', 'rgba(255,255,255,0.05)').attr('stroke-width', 0.6);
+
+    // 주변 나라
+    svg.append('path')
+        .attr('d', path(mapData.neighbors))
+        .attr('fill', 'rgba(255,255,255,0.03)').attr('stroke', 'rgba(255,255,255,0.14)').attr('stroke-width', 0.7);
+
+    // 독일
+    svg.append('path')
+        .attr('d', path(mapData.germany))
+        .attr('fill', 'url(#deFill)').attr('stroke', 'rgba(255,230,0,0.25)').attr('stroke-width', 6)
+        .attr('filter', 'url(#deGlow)').attr('stroke-linejoin', 'round');
+    svg.append('path')
+        .attr('d', path(mapData.germany))
+        .attr('fill', 'none').attr('stroke', '#FFE600').attr('stroke-width', 1.2).attr('stroke-linejoin', 'round');
+
+    // 주요 도시 라벨
+    const g = svg.append('g').attr('font-family', "'Pretendard','Noto Sans KR',sans-serif");
+    refCities.forEach(c => {
+        const [x, y] = mapProjection(c.coords);
+        g.append('circle').attr('cx', x).attr('cy', y).attr('r', 2).attr('fill', 'rgba(255,255,255,0.45)');
+        g.append('text').attr('x', x + 6).attr('y', y + 4).text(c.name)
+            .attr('font-size', 11).attr('fill', 'rgba(255,255,255,0.45)');
+    });
+
+    placePins();
+}
+
+// 상세 정보의 작은 위치 지도
+function drawMiniMap(uni) {
+    const box = document.getElementById('dtMiniMap');
+    if (!box || !mapData || typeof d3 === 'undefined') { if (box) box.remove(); return; }
+    const W = box.clientWidth || 320, H = box.clientHeight || 180;
+    const proj = d3.geoMercator().center(uni.coords).scale(W * 4.2).translate([W / 2, H / 2]);
+    const path = d3.geoPath(proj);
+    const svg = d3.select(box).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', '100%');
+    svg.append('path').attr('d', path(mapData.neighbors)).attr('fill', '#EEF1F4').attr('stroke', '#D5DAE0').attr('stroke-width', 0.8);
+    svg.append('path').attr('d', path(mapData.germany)).attr('fill', '#FFFBD6').attr('stroke', '#E6CF00').attr('stroke-width', 1.2);
+    const [x, y] = proj(uni.coords);
+    svg.append('circle').attr('cx', x).attr('cy', y).attr('r', 16).attr('fill', 'rgba(255,214,0,0.25)');
+    svg.append('circle').attr('cx', x).attr('cy', y).attr('r', 7).attr('fill', '#FFD600').attr('stroke', '#191F28').attr('stroke-width', 2);
+    svg.append('text').attr('x', x).attr('y', y - 16).attr('text-anchor', 'middle')
+        .attr('font-family', "'Pretendard','Noto Sans KR',sans-serif").attr('font-size', 12).attr('font-weight', 700)
+        .attr('fill', '#191F28').attr('paint-order', 'stroke').attr('stroke', '#fff').attr('stroke-width', 3).text(uni.city);
+}
+
+function placePins() {
+    if (!mapProjection) return;
+    pinsContainer.querySelectorAll('.map-pin').forEach(pin => {
+        const [x, y] = mapProjection([+pin.dataset.lon, +pin.dataset.lat]);
+        pin.style.left = x + 'px';
+        pin.style.top = y + 'px';
+    });
+}
+
+fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json')
+    .then(r => r.json())
+    .then(world => {
+        const all = topojson.feature(world, world.objects.countries).features;
+        const germany = all.find(f => f.id === '276');
+        // 독일과 맞닿은 나라만 골라 배경으로 사용
+        const nb = topojson.neighbors(world.objects.countries.geometries);
+        const idx = world.objects.countries.geometries.findIndex(g => g.id === '276');
+        mapData = {
+            germany,
+            neighbors: { type: 'FeatureCollection', features: nb[idx].map(i => all[i]) }
+        };
+        drawMap();
+    })
+    .catch(() => { mapSvg.outerHTML = '<p style="color:#94a3b8">지도를 불러오지 못했어요. 새로고침해 주세요.</p>'; });
+
+new ResizeObserver(drawMap).observe(mapViewEl);
+    </script>
+    <script src="menu.js"></script>
 </body>
 </html>
